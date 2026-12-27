@@ -3,41 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>下一代文旅生产力 · 2026–2027 全球前沿技术趋势研报与万象演进路径</title>
+  <title>下一代文旅生产力 · 2026–2027 全球前沿技术趋势与万像文化演进路径</title>
   <style>
     :root {
-      --bg-base: #08090C;
-      --bg-surface: #11131A;
-      --bg-surface-2: #171A24;
-      --bg-card-hover: #1C202D;
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(217, 160, 91, 0.35);
-      --text-primary: #F3F4F6;
-      --text-secondary: #9CA3AF;
-      --text-muted: #6B7280;
-      --accent-gold: #D9A05B;
-      --accent-gold-soft: rgba(217, 160, 91, 0.14);
-      --accent-teal: #2DD4BF;
-      --accent-teal-soft: rgba(45, 212, 191, 0.12);
-      --accent-coral: #F87171;
-      --accent-coral-soft: rgba(248, 113, 113, 0.12);
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
-      --shadow-card: 0 18px 40px rgba(0, 0, 0, 0.45);
+      --bg-ivory: #FAF7F2;
+      --bg-silk: #F2ECE4;
+      --bg-white: #FFFFFF;
+      --border-soft: rgba(30, 34, 43, 0.08);
+      --border-warm: rgba(197, 112, 84, 0.28);
+      --text-ink: #1E222B;
+      --text-body: #4B5260;
+      --text-muted: #848B99;
+      --accent-rose: #C57054;
+      --accent-rose-soft: rgba(197, 112, 84, 0.11);
+      --accent-jade: #2C7A72;
+      --accent-jade-soft: rgba(44, 122, 114, 0.10);
+      --accent-coral: #C84B52;
+      --accent-coral-soft: rgba(200, 75, 82, 0.09);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-soft: 0 12px 34px rgba(30, 34, 43, 0.06);
+      --shadow-hover: 0 20px 44px rgba(197, 112, 84, 0.14);
+      --font-serif: "Songti SC", "STSong", "Noto Serif SC", Georgia, "Times New Roman", serif;
       --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html {
       scroll-behavior: smooth;
-      background-color: var(--bg-base);
-      color: var(--text-primary);
+      background-color: var(--bg-ivory);
+      color: var(--text-ink);
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
       font-size: 16px;
@@ -45,36 +42,32 @@
 
     body {
       background:
-        radial-gradient(circle at 12% 8%, rgba(217, 160, 91, 0.08), transparent 36%),
-        radial-gradient(circle at 88% 24%, rgba(45, 212, 191, 0.06), transparent 34%),
-        var(--bg-base);
-      line-height: 1.65;
+        radial-gradient(circle at 88% 4%, rgba(197, 112, 84, 0.08), transparent 36%),
+        radial-gradient(circle at 6% 32%, rgba(44, 122, 114, 0.06), transparent 34%),
+        var(--bg-ivory);
+      line-height: 1.72;
       overflow-x: hidden;
     }
 
-    /* 顶部进度条与导航 */
+    /* 顶部细进度条与轻盈导航栏 */
     .top-progress {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 0%;
-      height: 3px;
-      background: linear-gradient(90deg, var(--accent-gold), var(--accent-teal));
+      top: 0; left: 0;
+      width: 0%; height: 3px;
+      background: linear-gradient(90deg, var(--accent-rose), var(--accent-jade));
       z-index: 1000;
       transition: width 0.15s ease-out;
     }
 
     .navbar {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       z-index: 900;
-      background: rgba(8, 9, 12, 0.82);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 10px 20px;
+      background: rgba(250, 247, 242, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 10px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -84,90 +77,77 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       font-weight: 600;
-      font-size: 0.92rem;
-      letter-spacing: 0.04em;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
       white-space: nowrap;
-      color: var(--text-primary);
+      color: var(--text-ink);
     }
 
-    .brand-dot {
-      width: 9px;
-      height: 9px;
+    .brand-mark {
+      width: 10px; height: 10px;
       border-radius: 50%;
-      background: var(--accent-gold);
-      box-shadow: 0 0 12px var(--accent-gold);
+      background: linear-gradient(135deg, var(--accent-rose), #E2A388);
     }
 
     .nav-pills {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       overflow-x: auto;
       scrollbar-width: none;
       -ms-overflow-style: none;
-      padding: 2px 0;
     }
     .nav-pills::-webkit-scrollbar { display: none; }
 
     .nav-pill {
-      color: var(--text-secondary);
+      color: var(--text-body);
       text-decoration: none;
       font-size: 0.8rem;
-      padding: 5px 11px;
+      padding: 5px 12px;
       border-radius: 999px;
       border: 1px solid transparent;
       white-space: nowrap;
       transition: all 0.2s ease;
     }
-
-    .nav-pill:hover,
-    .nav-pill.active {
-      color: var(--text-primary);
-      background: var(--accent-gold-soft);
-      border-color: var(--border-strong);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
+    .nav-pill:hover, .nav-pill.active {
+      color: var(--accent-rose);
+      background: var(--bg-white);
+      border-color: var(--border-warm);
+      font-weight: 600;
     }
 
     .btn-ghost {
-      background: rgba(255,255,255,0.05);
-      color: var(--text-primary);
-      border: 1px solid var(--border-subtle);
+      background: var(--bg-white);
+      color: var(--text-ink);
+      border: 1px solid var(--border-soft);
       border-radius: 999px;
-      padding: 6px 13px;
+      padding: 6px 14px;
       font-size: 0.78rem;
+      font-weight: 600;
       cursor: pointer;
       transition: all 0.2s ease;
       white-space: nowrap;
     }
     .btn-ghost:hover {
-      border-color: var(--accent-gold);
-      color: var(--accent-gold);
+      border-color: var(--accent-rose);
+      color: var(--accent-rose);
     }
 
-    /* 主容器与黄金10屏 */
+    /* 主体内容 */
     main {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 72px 20px 80px;
+      padding: 76px 22px 84px;
     }
 
     section.slide {
-      padding: 56px 0;
-      border-bottom: 1px solid var(--border-subtle);
-      scroll-margin-top: 64px;
+      padding: 58px 0;
+      border-bottom: 1px solid var(--border-soft);
+      scroll-margin-top: 66px;
     }
-
-    section.slide:last-of-type {
-      border-bottom: none;
-    }
+    section.slide:last-of-type { border-bottom: none; }
 
     .eyebrow {
       display: inline-flex;
@@ -176,164 +156,184 @@
       font-size: 0.78rem;
       font-weight: 600;
       letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent-gold);
+      color: var(--accent-rose);
       margin-bottom: 12px;
     }
 
     .eyebrow-num {
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: var(--accent-gold-soft);
-      border: 1px solid var(--border-strong);
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-rose-soft);
+      border: 1px solid var(--border-warm);
       font-variant-numeric: tabular-nums;
     }
 
     h1 {
-      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 4.4vw, 3.25rem);
       font-weight: 700;
-      line-height: 1.18;
-      letter-spacing: -0.02em;
+      line-height: 1.22;
+      letter-spacing: 0.01em;
+      color: var(--text-ink);
       margin-bottom: 18px;
-      background: linear-gradient(135deg, #FFFFFF 0%, #E7D5BA 65%, #D9A05B 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    }
+
+    h1 em {
+      font-style: normal;
+      color: var(--accent-rose);
     }
 
     h2 {
-      font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+      font-family: var(--font-serif);
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
       font-weight: 700;
-      line-height: 1.28;
-      letter-spacing: -0.015em;
+      line-height: 1.3;
+      color: var(--text-ink);
       margin-bottom: 10px;
-      color: #FFFFFF;
     }
 
     .lead {
-      font-size: clamp(0.98rem, 1.8vw, 1.12rem);
-      color: var(--text-secondary);
+      font-size: clamp(0.96rem, 1.6vw, 1.08rem);
+      color: var(--text-body);
       max-width: 780px;
-      margin-bottom: 28px;
+      margin-bottom: 30px;
     }
 
-    /* 封面 Hero */
+    /* 杂志封面 Hero */
     .hero-slide {
-      min-height: calc(100vh - 90px);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 40px 0 60px !important;
+      padding: 36px 0 56px !important;
     }
 
-    .hero-meta-grid {
+    .hero-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 32px;
-    }
-
-    .hero-stat {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 18px 20px;
-    }
-
-    .hero-stat .val {
-      font-size: 1.55rem;
-      font-weight: 700;
-      color: var(--accent-gold);
-      line-height: 1.2;
-      margin-bottom: 4px;
-    }
-
-    .hero-stat .lbl {
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-    }
-
-    .hero-cta-row {
-      display: flex;
-      flex-wrap: wrap;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 36px;
       align-items: center;
-      gap: 14px;
-      margin-top: 28px;
+    }
+
+    .hero-visual {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: 0 24px 54px rgba(30, 34, 43, 0.14);
+      border: 6px solid var(--bg-white);
+      aspect-ratio: 16 / 11;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-visual-caption {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.78rem;
+      color: var(--text-ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
     }
 
     .btn-primary {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: linear-gradient(135deg, #E2AC69, #C48943);
-      color: #0B0D12;
-      font-weight: 700;
+      background: linear-gradient(135deg, #CF7E62, #B45F44);
+      color: #FFFFFF;
+      font-weight: 600;
       font-size: 0.92rem;
-      padding: 12px 24px;
+      padding: 12px 26px;
       border-radius: 999px;
       text-decoration: none;
-      border: none;
-      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(197, 112, 84, 0.28);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .btn-primary:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 10px 26px rgba(217, 160, 91, 0.3);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(197, 112, 84, 0.36);
     }
 
-    .hero-tag {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }
-
-    /* 通用卡片网格 */
-    .grid-3 {
+    .hero-meta-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 34px;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
+    .hero-stat {
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-soft);
     }
+
+    .hero-stat .val {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent-rose);
+      line-height: 1.2;
+      margin-bottom: 5px;
+    }
+
+    .hero-stat .lbl {
+      font-size: 0.82rem;
+      color: var(--text-body);
+    }
+
+    /* 通用卡片与标签 */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 
     .card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xl);
       padding: 24px;
-      box-shadow: var(--shadow-card);
-      transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
     .card h3 {
-      font-size: 1.12rem;
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
       font-weight: 700;
-      color: #FFFFFF;
+      color: var(--text-ink);
       margin-bottom: 10px;
       line-height: 1.38;
     }
 
     .card p {
-      font-size: 0.92rem;
-      color: var(--text-secondary);
+      font-size: 0.91rem;
+      color: var(--text-body);
     }
 
     .badge {
       display: inline-block;
       font-size: 0.72rem;
       font-weight: 600;
-      padding: 3px 10px;
+      padding: 3px 11px;
       border-radius: 999px;
       margin-bottom: 12px;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
     }
-    .badge-gold { background: var(--accent-gold-soft); color: var(--accent-gold); border: 1px solid var(--border-strong); }
-    .badge-teal { background: var(--accent-teal-soft); color: var(--accent-teal); border: 1px solid rgba(45,212,191,0.3); }
-    .badge-coral { background: var(--accent-coral-soft); color: var(--accent-coral); border: 1px solid rgba(248,113,113,0.3); }
+    .badge-rose { background: var(--accent-rose-soft); color: var(--accent-rose); }
+    .badge-jade { background: var(--accent-jade-soft); color: var(--accent-jade); }
+    .badge-coral { background: var(--accent-coral-soft); color: var(--accent-coral); }
 
-    /* 四象限矩阵容器 */
+    /* 四象限矩阵 */
     .matrix-wrap {
       display: grid;
       grid-template-columns: 1.45fr 1fr;
@@ -342,87 +342,114 @@
     }
 
     .matrix-canvas {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xl);
       padding: 20px;
-      position: relative;
+      box-shadow: var(--shadow-soft);
     }
 
-    .matrix-svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .matrix-node {
-      cursor: pointer;
-      transition: transform 0.2s ease;
-      transform-box: fill-box;
-      transform-origin: center;
-    }
-    .matrix-node:hover {
-      transform: scale(1.16);
-    }
+    .matrix-svg { width: 100%; height: auto; display: block; }
+    .matrix-node { cursor: pointer; transition: transform 0.2s ease; transform-box: fill-box; transform-origin: center; }
+    .matrix-node:hover { transform: scale(1.16); }
 
     .matrix-inspector {
-      background: var(--bg-surface-2);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      padding: 24px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FBF6F1 100%);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-xl);
+      padding: 26px;
+      box-shadow: var(--shadow-soft);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
-    /* 6 大全球标杆交互卡片 */
+    /* 6 大全球标杆图文大片卡片 */
     .case-card {
+      padding: 0;
+      overflow: hidden;
       cursor: pointer;
-      position: relative;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 235px;
     }
 
     .case-card:hover {
-      border-color: var(--accent-gold);
-      background: var(--bg-card-hover);
-      transform: translateY(-3px);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--border-warm);
+    }
+
+    .case-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--bg-silk);
+    }
+
+    .case-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .case-card:hover .case-thumb img {
+      transform: scale(1.05);
+    }
+
+    .case-thumb-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--text-ink);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .case-body {
+      padding: 20px 22px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
     }
 
     .case-metric {
-      font-size: 1.42rem;
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
       font-weight: 700;
-      color: var(--accent-gold);
-      margin: 8px 0 6px;
-      font-variant-numeric: tabular-nums;
+      color: var(--accent-rose);
+      margin: 4px 0 8px;
     }
 
     .case-footer {
-      margin-top: 16px;
+      margin-top: 14px;
       padding-top: 12px;
-      border-top: 1px solid var(--border-subtle);
+      border-top: 1px solid var(--border-soft);
       display: flex;
       align-items: center;
       justify-content: space-between;
       font-size: 0.8rem;
-      color: var(--accent-teal);
+      color: var(--accent-jade);
       font-weight: 600;
     }
 
-    /* 提效对比柱状图 */
-    .bar-list {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
+    /* 提效柱状图 */
+    .bar-list { display: flex; flex-direction: column; gap: 16px; }
     .bar-item {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 18px 20px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-soft);
     }
 
     .bar-header {
@@ -433,114 +460,64 @@
       gap: 8px;
       margin-bottom: 12px;
     }
-
-    .bar-title {
-      font-weight: 700;
-      font-size: 0.98rem;
-      color: #FFFFFF;
-    }
-
-    .bar-delta {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--accent-teal);
-    }
+    .bar-title { font-weight: 700; font-size: 0.98rem; color: var(--text-ink); }
+    .bar-delta { font-size: 0.84rem; font-weight: 700; color: var(--accent-jade); }
 
     .bar-track-row {
       display: grid;
-      grid-template-columns: 92px 1fr 110px;
+      grid-template-columns: 96px 1fr 112px;
       align-items: center;
       gap: 12px;
       margin-bottom: 8px;
       font-size: 0.82rem;
     }
     .bar-track-row:last-child { margin-bottom: 0; }
-
-    .bar-bg {
-      height: 10px;
-      background: rgba(255,255,255,0.06);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .bar-fill-old {
-      height: 100%;
-      background: #4B5563;
-      border-radius: 999px;
-    }
-
-    .bar-fill-new {
-      height: 100%;
-      background: linear-gradient(90deg, var(--accent-gold), var(--accent-teal));
-      border-radius: 999px;
-    }
+    .bar-bg { height: 10px; background: var(--bg-silk); border-radius: 999px; overflow: hidden; }
+    .bar-fill-old { height: 100%; background: #C2C7D0; border-radius: 999px; }
+    .bar-fill-new { height: 100%; background: linear-gradient(90deg, var(--accent-rose), var(--accent-jade)); border-radius: 999px; }
 
     /* 时间轴 */
-    .timeline-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-      position: relative;
-    }
-
+    .timeline-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
     .timeline-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xl);
       padding: 24px;
-      position: relative;
+      box-shadow: var(--shadow-soft);
     }
-
     .timeline-card.highlight {
-      border-color: var(--border-strong);
-      background: linear-gradient(180deg, rgba(217,160,91,0.08), var(--bg-surface));
+      border-color: var(--border-warm);
+      background: linear-gradient(180deg, #FFFBF8 0%, #FFFFFF 100%);
     }
-
     .timeline-year {
+      font-family: var(--font-serif);
       font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--accent-gold);
-      margin-bottom: 6px;
+      font-weight: 700;
+      color: var(--accent-rose);
+      margin-bottom: 4px;
     }
-
-    .timeline-list {
-      list-style: none;
-      margin-top: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
+    .timeline-list { list-style: none; margin-top: 12px; display: flex; flex-direction: column; gap: 9px; }
     .timeline-list li {
       font-size: 0.88rem;
-      color: var(--text-secondary);
+      color: var(--text-body);
       padding-left: 16px;
       position: relative;
     }
-
     .timeline-list li::before {
       content: "";
       position: absolute;
-      left: 0;
-      top: 9px;
-      width: 6px;
-      height: 6px;
+      left: 0; top: 9px;
+      width: 6px; height: 6px;
       border-radius: 50%;
-      background: var(--accent-teal);
+      background: var(--accent-jade);
     }
 
     /* 4 条管线交互 Tab */
-    .tab-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
+    .tab-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
     .tab-btn {
-      background: var(--bg-surface);
-      color: var(--text-secondary);
-      border: 1px solid var(--border-subtle);
+      background: var(--bg-white);
+      color: var(--text-body);
+      border: 1px solid var(--border-soft);
       border-radius: 999px;
       padding: 10px 18px;
       font-size: 0.88rem;
@@ -548,148 +525,110 @@
       cursor: pointer;
       transition: all 0.2s ease;
     }
-
-    .tab-btn:hover {
-      color: #FFFFFF;
-      border-color: rgba(255,255,255,0.2);
-    }
-
+    .tab-btn:hover { border-color: var(--border-warm); color: var(--accent-rose); }
     .tab-btn.active {
-      background: var(--accent-gold);
-      color: #0A0B0F;
-      border-color: var(--accent-gold);
+      background: var(--accent-rose);
+      color: #FFFFFF;
+      border-color: var(--accent-rose);
+      box-shadow: 0 8px 20px rgba(197, 112, 84, 0.25);
     }
 
     .tab-panel {
       display: none;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 26px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
       animation: fadeIn 0.25s ease;
     }
+    .tab-panel.active { display: block; }
 
-    .tab-panel.active {
-      display: block;
-    }
-
-    .pipe-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      margin-top: 16px;
-    }
-
+    .pipe-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
     .pipe-box {
-      background: var(--bg-surface-2);
-      border: 1px solid var(--border-subtle);
+      background: var(--bg-ivory);
+      border: 1px solid var(--border-soft);
       border-radius: var(--radius-md);
       padding: 16px 18px;
     }
-
     .pipe-box-label {
       font-size: 0.76rem;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       margin-bottom: 6px;
     }
 
     /* 轻资产账单表 */
-    .budget-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 12px;
-      font-size: 0.88rem;
-    }
-
-    .budget-table th,
-    .budget-table td {
+    .budget-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.88rem; }
+    .budget-table th, .budget-table td {
       text-align: left;
       padding: 12px 10px;
-      border-bottom: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-soft);
     }
-
-    .budget-table th {
-      color: var(--text-muted);
-      font-weight: 600;
-      font-size: 0.78rem;
-    }
-
-    .budget-table td:last-child {
-      color: var(--accent-gold);
-      font-weight: 700;
-      white-space: nowrap;
-    }
+    .budget-table th { color: var(--text-muted); font-weight: 600; font-size: 0.78rem; }
+    .budget-table td:last-child { color: var(--accent-rose); font-weight: 700; white-space: nowrap; }
 
     /* 模态框 Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(4, 5, 8, 0.82);
+      background: rgba(26, 28, 34, 0.55);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       z-index: 2000;
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 16px;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-      animation: fadeIn 0.2s ease;
-    }
+    .modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
 
     .modal-box {
-      background: #131620;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      max-width: 680px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      max-width: 720px;
       width: 100%;
-      max-height: 86vh;
+      max-height: 88vh;
       overflow-y: auto;
-      padding: 28px;
-      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 30px 70px rgba(26, 28, 34, 0.26);
       position: relative;
+    }
+
+    .modal-hero-img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-content {
+      padding: 24px 28px 28px;
     }
 
     .modal-close {
       position: absolute;
-      top: 18px;
-      right: 18px;
-      width: 34px;
-      height: 34px;
+      top: 14px; right: 14px;
+      width: 36px; height: 36px;
       border-radius: 50%;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid var(--border-subtle);
-      color: #FFFFFF;
-      font-size: 1.1rem;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border-soft);
+      color: var(--text-ink);
+      font-size: 1.2rem;
       cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
     }
 
     .modal-section {
-      margin-top: 16px;
+      margin-top: 14px;
       padding: 14px 16px;
-      background: rgba(255,255,255,0.03);
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-subtle);
+      background: var(--bg-ivory);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-soft);
     }
+    .modal-section h4 { font-size: 0.8rem; color: var(--accent-rose); letter-spacing: 0.05em; margin-bottom: 5px; }
 
-    .modal-section h4 {
-      font-size: 0.82rem;
-      color: var(--accent-gold);
-      letter-spacing: 0.06em;
-      margin-bottom: 6px;
-    }
-
-    .modal-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 20px;
-    }
-
+    .modal-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
     .link-btn {
       display: inline-flex;
       align-items: center;
@@ -699,24 +638,14 @@
       font-size: 0.82rem;
       font-weight: 600;
       text-decoration: none;
-      background: var(--accent-teal-soft);
-      color: var(--accent-teal);
-      border: 1px solid rgba(45, 212, 191, 0.35);
-      transition: all 0.2s ease;
+      background: var(--accent-jade);
+      color: #FFFFFF;
+      transition: opacity 0.2s ease;
     }
-    .link-btn:hover {
-      background: var(--accent-teal);
-      color: #08090C;
-    }
-
+    .link-btn:hover { opacity: 0.9; }
     .link-btn.secondary {
-      background: rgba(255,255,255,0.06);
-      color: var(--text-primary);
-      border-color: var(--border-subtle);
-    }
-    .link-btn.secondary:hover {
-      border-color: var(--accent-gold);
-      color: var(--accent-gold);
+      background: var(--bg-silk);
+      color: var(--text-ink);
     }
 
     footer {
@@ -724,7 +653,7 @@
       padding: 36px 20px 60px;
       color: var(--text-muted);
       font-size: 0.82rem;
-      border-top: 1px solid var(--border-subtle);
+      border-top: 1px solid var(--border-soft);
     }
 
     @keyframes fadeIn {
@@ -736,6 +665,7 @@
     @media (max-width: 860px) {
       .navbar { padding: 10px 14px; }
       .brand span:last-child { display: none; }
+      .hero-grid,
       .hero-meta-grid,
       .grid-3,
       .grid-2,
@@ -744,59 +674,29 @@
       .pipe-grid {
         grid-template-columns: 1fr;
       }
-      .bar-track-row {
-        grid-template-columns: 76px 1fr 84px;
-        gap: 8px;
-        font-size: 0.78rem;
-      }
-      section.slide {
-        padding: 40px 0;
-      }
-      .card, .tab-panel, .modal-box {
-        padding: 20px;
-      }
+      .bar-track-row { grid-template-columns: 76px 1fr 86px; gap: 8px; font-size: 0.78rem; }
+      section.slide { padding: 40px 0; }
+      .card, .tab-panel, .modal-content { padding: 20px; }
     }
 
-    /* 导出 PDF / 打印模式优化 */
+    /* 导出 PDF / 打印模式优化（无白边温润杂志画册版） */
     @media print {
-      @page {
-        size: A4 portrait;
-        margin: 0;
-      }
+      @page { size: A4 portrait; margin: 0; }
       html, body {
-        background: #08090C !important;
+        background: #FAF7F2 !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
-      body {
-        padding: 14mm 14mm 18mm !important;
-      }
-      .navbar, .top-progress, .hero-cta-row, .modal-backdrop, .no-print {
-        display: none !important;
-      }
-      main {
-        padding: 0 !important;
-        max-width: 100% !important;
-      }
-      section.slide {
-        padding: 20px 0 !important;
-        break-after: auto;
-      }
-      .card, .bar-item, .timeline-card, .tab-panel, .matrix-wrap, .hero-stat {
+      body { padding: 14mm 14mm 18mm !important; }
+      .navbar, .top-progress, .hero-cta-row, .modal-backdrop, .no-print { display: none !important; }
+      main { padding: 0 !important; max-width: 100% !important; }
+      section.slide { padding: 18px 0 !important; }
+      .card, .bar-item, .timeline-card, .tab-panel, .matrix-wrap, .hero-stat, .hero-grid {
         break-inside: avoid;
         page-break-inside: avoid;
       }
-      .hero-slide {
-        min-height: auto !important;
-        padding: 18px 0 24px !important;
-      }
-      .tab-panel {
-        display: block !important;
-        margin-bottom: 14px;
-      }
-      .tab-bar {
-        display: none !important;
-      }
+      .tab-panel { display: block !important; margin-bottom: 14px; }
+      .tab-bar { display: none !important; }
     }
   </style>
 </head>
@@ -806,57 +706,63 @@
 
   <header class="navbar">
     <div class="brand">
-      <span class="brand-dot"></span>
-      <span>万象 · 前沿技术战略研报</span>
+      <span class="brand-mark"></span>
+      <span>万像文化 · 前沿技术战略研报</span>
     </div>
     <nav class="nav-pills" id="navPills">
-      <a class="nav-pill active" href="#s1">概览</a>
+      <a class="nav-pill active" href="#s1">卷首</a>
       <a class="nav-pill" href="#s2">核心研判</a>
       <a class="nav-pill" href="#s3">行业去伪</a>
       <a class="nav-pill" href="#s4">全球标杆</a>
       <a class="nav-pill" href="#s5">真实账单</a>
       <a class="nav-pill" href="#s6">避坑红线</a>
       <a class="nav-pill" href="#s7">未来拐点</a>
-      <a class="nav-pill" href="#s8">四条管线</a>
+      <a class="nav-pill" href="#s8">万像路径</a>
       <a class="nav-pill" href="#s9">组织投入</a>
       <a class="nav-pill" href="#s10">90天行动</a>
     </nav>
-    <div class="nav-actions">
-      <button class="btn-ghost" onclick="window.print()">导出 PDF</button>
-    </div>
+    <button class="btn-ghost" onclick="window.print()">导出 PDF</button>
   </header>
 
   <main>
-    <!-- 屏 01：封面 -->
+    <!-- 屏 01：杂志封面 Hero -->
     <section class="slide hero-slide" id="s1">
-      <div class="eyebrow"><span class="eyebrow-num">01 / 10</span> 呈阅万象公司决策层 · 2026年12月</div>
-      <h1>下一代文旅生产力<br />全球前沿技术趋势与万象演进路径</h1>
-      <p class="lead">
-        剔除概念炒作与政企 PR 水分，立足全球头部技术力实践，回答三个核心问题：<br />
-        <strong style="color:#fff;">今天的能力天花板在哪？明天会被什么颠覆？万象如何轻资产卡位？</strong>
-      </p>
-
-      <div class="hero-cta-row">
-        <a href="#s2" class="btn-primary">开始 3 分钟极简阅览 ↓</a>
-        <span class="hero-tag">支持手机 / 电脑双端自适应 · 点击案例卡片可展开深度细节与实景演示</span>
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-num">01 / 10</span> 呈阅万像文化决策层 · 2026年12月</div>
+          <h1>下一代文旅生产力<br /><em>全球前沿趋势</em>与万像演进路径</h1>
+          <p class="lead" style="margin-bottom:24px;">
+            立足万像文化深厚的 CG 视觉底蕴、城市级展馆积淀与《临境·山海经》XR 沉浸探索中心实践，跳出国内概念炒作，以全球头部技术标杆为镜，研判下一阶段的文化科技跃迁。
+          </p>
+          <div class="hero-cta-row">
+            <a href="#s2" class="btn-primary">开启 3 分钟轻快阅览 ↓</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="images/02_dataland.jpg" alt="现代沉浸式 AI 艺术博物馆空间" />
+          <div class="hero-visual-caption">
+            <span><strong>全球策展新范式</strong> · 实时演化的光影与空间美学</span>
+            <span style="color:var(--accent-rose); font-weight:600;">2026–2027</span>
+          </div>
+        </div>
       </div>
 
       <div class="hero-meta-grid">
         <div class="hero-stat">
           <div class="val">3 分钟</div>
-          <div class="lbl">高管极简阅读体量，浅层看结论、点击看细节</div>
+          <div class="lbl">极简画册体量，浅层看结论、点击看细节</div>
         </div>
         <div class="hero-stat">
           <div class="val">6 大标杆</div>
-          <div class="lbl">全球头部商业级落地，拒绝国内水货包装</div>
+          <div class="lbl">精选全球头部硬核落地，配图直览零门槛</div>
         </div>
         <div class="hero-stat">
           <div class="val">4 条管线</div>
-          <div class="lbl">覆盖实景 XR、巨幕舞美、LBE 与文旅影像</div>
+          <div class="lbl">精准契合万像 XR 剧场、CAVE 与城市展馆</div>
         </div>
         <div class="hero-stat">
           <div class="val">90 天</div>
-          <div class="lbl">轻资产启动，从内部样板到对外降维抢单</div>
+          <div class="lbl">轻资产跑通新产能，赋能下一代常换常新</div>
         </div>
       </div>
     </section>
@@ -864,24 +770,24 @@
     <!-- 屏 02：三点核心研判 -->
     <section class="slide" id="s2">
       <div class="eyebrow"><span class="eyebrow-num">02 / 10</span> 核心研判</div>
-      <h2>写给决策层的三点时代判断</h2>
-      <p class="lead">每个时代都有重塑行业成本结构的底层技术浪潮。看清真伪，才能把钱花在刀刃上。</p>
+      <h2>站在时代技术浪潮前，三个最关键的判断</h2>
+      <p class="lead">对于已经手握城市级展馆与《临境·山海经》先发优势的万像文化，看清行业真伪比盲目追风口更重要。</p>
 
       <div class="grid-3">
         <div class="card">
-          <span class="badge badge-coral">01 · 穿透泡沫</span>
-          <h3>国内 80%“前沿科技文旅”是概念包装</h3>
-          <p>大量景区宣传的“点云 AR”“文旅大模型”“MR 数字孪生”，剥开华丽话术后仍是传统人工建模，或给旧小程序接了个语音问答套壳。靠资源拿单的项目，绝不能当技术标杆。</p>
+          <span class="badge badge-coral">01 · 穿透行业泡沫</span>
+          <h3>国内多数“前沿文旅”仍是概念包装</h3>
+          <p>大量景区宣传的“点云 AR”“文旅大模型”，剥开华丽话术后仍是传统人工建模，或给旧小程序接了个语音问答套壳。靠资源拿单的粗糙项目，绝不能作为万像的技术参照。</p>
         </div>
         <div class="card">
-          <span class="badge badge-gold">02 · 范式转移</span>
-          <h3>全球头部已跑通“新一代内容基础设施”</h3>
-          <p>Sphere、DeepMind、Refik Anadol、NVIDIA 及欧洲文博机构已验证商业闭环：前沿技术不仅把制作周期从数月压至数周，更打破了文旅项目“一次性消费、零复购”的死局。</p>
+          <span class="badge badge-rose">02 · 全球范式已变</span>
+          <h3>从“重人力预制”迈向“新一代内容基建”</h3>
+          <p>Sphere、DeepMind、Refik Anadol 及欧洲顶级文博机构已验证商业闭环：前沿技术不仅把制作周期从数月缩至数周，更从根本上打破了沉浸体验“游客看一次绝不二刷”的复购死局。</p>
         </div>
         <div class="card">
-          <span class="badge badge-teal">03 · 战略窗口</span>
-          <h3>2027–2028 将迎来世界模型大洗牌</h3>
-          <p>万象无需自研底层算法，最关键的是在 2027 年交互式世界模型商用前，率先把公司改造成<strong>模块化、可插拔前沿工具的“下一代内容工厂”</strong>，轻资产抢占身位。</p>
+          <span class="badge badge-jade">03 · 万像的窗口期</span>
+          <h3>把 CG 审美底蕴嫁接进模块化新管线</h3>
+          <p>万像脱胎于水晶石的视觉审美正是最大护城河。在 2027 年世界模型爆发前，轻资产搭建可插拔前沿工具的<strong>“下一代内容工厂”</strong>，即可在展馆与 XR 赛道形成降维领先。</p>
         </div>
       </div>
     </section>
@@ -890,149 +796,176 @@
     <section class="slide" id="s3">
       <div class="eyebrow"><span class="eyebrow-num">03 / 10</span> 行业真相透视</div>
       <h2>声量 vs. 真实技术壁垒：一眼分辨“真硬核”与“水货”</h2>
-      <p class="lead">点击或轻触右侧坐标系中的任意节点，查看对应项目的底层技术真相。</p>
+      <p class="lead">点击坐标系中任意圆点，直观对比国内常见 PR 项目与全球头部技术力的本质差异。</p>
 
       <div class="matrix-wrap">
         <div class="matrix-canvas">
           <svg class="matrix-svg" viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg">
-            <!-- 背景网格 -->
-            <rect x="48" y="20" width="490" height="296" rx="12" fill="#0D0F15" stroke="rgba(255,255,255,0.08)" />
-            <line x1="293" y1="20" x2="293" y2="316" stroke="rgba(255,255,255,0.12)" stroke-dasharray="4 4" />
-            <line x1="48" y1="168" x2="538" y2="168" stroke="rgba(255,255,255,0.12)" stroke-dasharray="4 4" />
+            <rect x="48" y="20" width="490" height="296" rx="14" fill="#FAF7F2" stroke="rgba(30,34,43,0.1)" />
+            <line x1="293" y1="20" x2="293" y2="316" stroke="rgba(30,34,43,0.14)" stroke-dasharray="4 4" />
+            <line x1="48" y1="168" x2="538" y2="168" stroke="rgba(30,34,43,0.14)" stroke-dasharray="4 4" />
 
-            <!-- 象限标签 -->
-            <text x="64" y="42" fill="#6B7280" font-size="11" font-weight="600">高技术壁垒 · 低大众声量（工业级利器）</text>
-            <text x="342" y="42" fill="#D9A05B" font-size="11" font-weight="700">高技术壁垒 · 高商业标杆（全球头部）</text>
-            <text x="64" y="302" fill="#6B7280" font-size="11">传统外包 / 低门槛同质化</text>
-            <text x="348" y="302" fill="#F87171" font-size="11" font-weight="600">高营销声量 · 低真实AI含量（重灾区）</text>
+            <text x="64" y="42" fill="#848B99" font-size="11" font-weight="600">高技术壁垒 · 低大众声量（工业级利器）</text>
+            <text x="342" y="42" fill="#C57054" font-size="11" font-weight="700">高技术壁垒 · 高商业标杆（全球头部）</text>
+            <text x="64" y="302" fill="#848B99" font-size="11">传统外包 / 低门槛同质化</text>
+            <text x="348" y="302" fill="#C84B52" font-size="11" font-weight="600">高营销声量 · 低真实含量（概念重灾区）</text>
 
-            <!-- 坐标轴文字 -->
-            <text x="293" y="344" fill="#9CA3AF" font-size="12" text-anchor="middle">公开传播声量 / 营销包装强度 →</text>
-            <text x="18" y="168" fill="#9CA3AF" font-size="12" text-anchor="middle" transform="rotate(-90 18 168)">真实技术壁垒与内容生产力跃迁 →</text>
+            <text x="293" y="344" fill="#4B5260" font-size="12" text-anchor="middle">公开传播声量 / 营销包装强度 →</text>
+            <text x="18" y="168" fill="#4B5260" font-size="12" text-anchor="middle" transform="rotate(-90 18 168)">真实技术壁垒与内容生产力跃迁 →</text>
 
-            <!-- 节点：水货/误区 -->
+            <!-- 水货/误区 -->
             <g class="matrix-node" onclick="inspectNode('pr')">
-              <circle cx="445" cy="248" r="14" fill="rgba(248,113,113,0.22)" stroke="#F87171" stroke-width="2" />
-              <circle cx="445" cy="248" r="5" fill="#F87171" />
-              <text x="445" y="276" fill="#FCA5A5" font-size="11" text-anchor="middle">景区点云AR / 语音套壳</text>
+              <circle cx="445" cy="248" r="14" fill="rgba(200,75,82,0.16)" stroke="#C84B52" stroke-width="2" />
+              <circle cx="445" cy="248" r="5" fill="#C84B52" />
+              <text x="445" y="276" fill="#A63A40" font-size="11" text-anchor="middle">景区点云AR / 语音套壳</text>
             </g>
             <g class="matrix-node" onclick="inspectNode('scan')">
-              <circle cx="380" cy="202" r="12" fill="rgba(248,113,113,0.16)" stroke="#F87171" stroke-width="1.8" />
-              <circle cx="380" cy="202" r="4.5" fill="#F87171" />
-              <text x="380" y="226" fill="#FCA5A5" font-size="10.5" text-anchor="middle">传统扫描MR（蹭AI概念）</text>
+              <circle cx="380" cy="202" r="12" fill="rgba(200,75,82,0.12)" stroke="#C84B52" stroke-width="1.8" />
+              <circle cx="380" cy="202" r="4.5" fill="#C84B52" />
+              <text x="380" y="226" fill="#A63A40" font-size="10.5" text-anchor="middle">传统扫描MR（蹭概念）</text>
             </g>
 
-            <!-- 节点：工业级利器 -->
+            <!-- 工业级利器 -->
             <g class="matrix-node" onclick="inspectNode('3dgs')">
-              <circle cx="178" cy="76" r="15" fill="rgba(45,212,191,0.2)" stroke="#2DD4BF" stroke-width="2" />
-              <circle cx="178" cy="76" r="5.5" fill="#2DD4BF" />
-              <text x="178" y="104" fill="#5EEAD4" font-size="11" font-weight="600" text-anchor="middle">3DGS 实景古建重建</text>
+              <circle cx="178" cy="76" r="15" fill="rgba(44,122,114,0.16)" stroke="#2C7A72" stroke-width="2" />
+              <circle cx="178" cy="76" r="5.5" fill="#2C7A72" />
+              <text x="178" y="104" fill="#1F5E58" font-size="11" font-weight="700" text-anchor="middle">3DGS 实景古建重建</text>
             </g>
             <g class="matrix-node" onclick="inspectNode('ace')">
-              <circle cx="220" cy="126" r="13" fill="rgba(45,212,191,0.18)" stroke="#2DD4BF" stroke-width="2" />
-              <circle cx="220" cy="126" r="5" fill="#2DD4BF" />
-              <text x="220" y="152" fill="#5EEAD4" font-size="11" text-anchor="middle">NVIDIA ACE 端侧数字人</text>
+              <circle cx="220" cy="126" r="13" fill="rgba(44,122,114,0.14)" stroke="#2C7A72" stroke-width="2" />
+              <circle cx="220" cy="126" r="5" fill="#2C7A72" />
+              <text x="220" y="152" fill="#1F5E58" font-size="11" text-anchor="middle">NVIDIA ACE 端侧数字人</text>
             </g>
 
-            <!-- 节点：全球头部 -->
+            <!-- 全球头部 -->
             <g class="matrix-node" onclick="inspectNode('sphere')">
-              <circle cx="468" cy="64" r="17" fill="rgba(217,160,91,0.25)" stroke="#D9A05B" stroke-width="2.2" />
-              <circle cx="468" cy="64" r="6" fill="#D9A05B" />
-              <text x="468" y="94" fill="#F3D1A0" font-size="11.5" font-weight="700" text-anchor="middle">Sphere × DeepMind 16K</text>
+              <circle cx="468" cy="64" r="17" fill="rgba(197,112,84,0.18)" stroke="#C57054" stroke-width="2.2" />
+              <circle cx="468" cy="64" r="6" fill="#C57054" />
+              <text x="468" y="94" fill="#9E5239" font-size="11.5" font-weight="700" text-anchor="middle">Sphere × DeepMind 16K</text>
             </g>
             <g class="matrix-node" onclick="inspectNode('dataland')">
-              <circle cx="400" cy="108" r="15" fill="rgba(217,160,91,0.2)" stroke="#D9A05B" stroke-width="2" />
-              <circle cx="400" cy="108" r="5.5" fill="#D9A05B" />
-              <text x="400" y="135" fill="#F3D1A0" font-size="11" font-weight="600" text-anchor="middle">Dataland AI 艺术馆</text>
+              <circle cx="400" cy="108" r="15" fill="rgba(197,112,84,0.15)" stroke="#C57054" stroke-width="2" />
+              <circle cx="400" cy="108" r="5.5" fill="#C57054" />
+              <text x="400" y="135" fill="#9E5239" font-size="11" font-weight="700" text-anchor="middle">Dataland AI 艺术馆</text>
             </g>
             <g class="matrix-node" onclick="inspectNode('pico')">
-              <circle cx="332" cy="148" r="11" fill="rgba(217,160,91,0.18)" stroke="#D9A05B" stroke-width="1.8" />
-              <circle cx="332" cy="148" r="4.2" fill="#D9A05B" />
-              <text x="332" y="172" fill="#F3D1A0" font-size="10.5" text-anchor="middle">Seedance 180° 空间视频</text>
+              <circle cx="332" cy="148" r="11" fill="rgba(197,112,84,0.14)" stroke="#C57054" stroke-width="1.8" />
+              <circle cx="332" cy="148" r="4.2" fill="#C57054" />
+              <text x="332" y="172" fill="#9E5239" font-size="10.5" text-anchor="middle">Seedance 180° 空间视频</text>
             </g>
           </svg>
         </div>
 
         <div class="matrix-inspector" id="matrixInspector">
           <div>
-            <span class="badge badge-gold" id="inspBadge">全球天花板标杆</span>
+            <span class="badge badge-rose" id="inspBadge">全球天花板标杆</span>
             <h3 id="inspTitle" style="font-size:1.25rem; margin-bottom:10px;">Sphere × DeepMind《绿野仙踪》</h3>
-            <p id="inspDesc" style="color:#D1D5DB; font-size:0.92rem; line-height:1.7;">
-              处理 1.2 PB 数据，把 1939 年 4:3 老电影通过 AI 16K 超分 + 270° 画面外绘 + 角色表演补全搬上全球最大 LED 球幕，斩获 PGA 创新奖与 VES 最佳特殊场馆视效奖。这是真正登上顶级商业大屏的生产力革命。
+            <p id="inspDesc" style="color:var(--text-body); font-size:0.92rem; line-height:1.75;">
+              处理 1.2 PB 数据，把 1939 年 4:3 老电影通过 16K 超分 + 270° 画面外绘 + 角色表演补全搬上全球最大 LED 球幕，斩获 PGA 创新奖与 VES 最佳特殊场馆视效奖。这是真正登上顶级商业大屏的生产力革命。
             </p>
           </div>
-          <div style="margin-top:20px; padding-top:14px; border-top:1px solid var(--border-subtle); font-size:0.8rem; color:var(--text-muted);">
-            提示：点击左侧任意圆点，对比“水货 PR”与“真技术壁垒”的差异。
+          <div style="margin-top:20px; padding-top:14px; border-top:1px solid var(--border-soft); font-size:0.8rem; color:var(--text-muted);">
+            提示：轻触左侧任意圆点，对比“包装水货”与“全球真壁垒”。
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 屏 04：全球 6 大头部标杆（点击展开细节与官方链接） -->
+    <!-- 屏 04：全球 6 大头部标杆（带高清杂志视觉大片） -->
     <section class="slide" id="s4">
       <div class="eyebrow"><span class="eyebrow-num">04 / 10</span> 全球头部技术力标杆</div>
-      <h2>六大赛道天花板：点击任意卡片查看“怎么干的”与实景演示</h2>
-      <p class="lead">只保留经全网核验的顶级商业案例，覆盖大屏、艺术馆、实景文博、数字人、VR影院与实时舞美。</p>
+      <h2>六大赛道视觉画廊：点击任意卡片看管线拆解与万像启示</h2>
+      <p class="lead">全网精选商业级硬核标杆，内嵌高清场景视觉示意（国内微信秒开不破图），并附国内可搜视频关键词与官方入口。</p>
 
       <div class="grid-3">
         <div class="card case-card" onclick="openCase(0)">
-          <div>
-            <span class="badge badge-gold">01 · 巨幕球幕与经典 IP 焕新</span>
-            <h3>Las Vegas Sphere × DeepMind</h3>
-            <div class="case-metric">16K × 16K / 1.2 PB</div>
-            <p>把 1939 年 4:3 老电影重构为 270° 沉浸巨幕，老 IP 与城市档案焕新的终极范本。</p>
+          <div class="case-thumb">
+            <img src="images/01_sphere.jpg" alt="Las Vegas Sphere 16K 球幕视觉示意" />
+            <span class="case-thumb-tag">01 · 巨幕球幕与经典 IP 焕新</span>
           </div>
-          <div class="case-footer"><span>点击看技术管线与官方视频</span><span>→</span></div>
+          <div class="case-body">
+            <div>
+              <h3>Las Vegas Sphere × DeepMind</h3>
+              <div class="case-metric">16K × 16K / 1.2 PB</div>
+              <p>把 1939 年 4:3 老电影重构为 270° 沉浸巨幕，老 IP 与城市档案焕新的终极范本。</p>
+            </div>
+            <div class="case-footer"><span>展开管线拆解与视频索引</span><span>→</span></div>
+          </div>
         </div>
 
         <div class="card case-card" onclick="openCase(1)">
-          <div>
-            <span class="badge badge-gold">02 · 沉浸艺术馆与破除零复购</span>
-            <h3>Refik Anadol《Dataland》</h3>
-            <div class="case-metric">5亿+生态数据实时演化</div>
-            <p>2026 年洛杉矶开馆的全球首座 AI 艺术博物馆，把“循环死视频”升级为永不重复的活空间。</p>
+          <div class="case-thumb">
+            <img src="images/02_dataland.jpg" alt="Refik Anadol Dataland 艺术博物馆视觉示意" />
+            <span class="case-thumb-tag">02 · 沉浸艺术馆与破除零复购</span>
           </div>
-          <div class="case-footer"><span>点击看技术管线与展馆官网</span><span>→</span></div>
+          <div class="case-body">
+            <div>
+              <h3>Refik Anadol《Dataland》</h3>
+              <div class="case-metric">5亿+生态数据实时演化</div>
+              <p>2026 年洛杉矶开馆，把“循环死视频”升级为随环境与观众实时生长的活空间。</p>
+            </div>
+            <div class="case-footer"><span>展开对万像 CAVE 的启示</span><span>→</span></div>
+          </div>
         </div>
 
         <div class="card case-card" onclick="openCase(2)">
-          <div>
-            <span class="badge badge-teal">03 · 实景古建与文博 XR 重建</span>
-            <h3>3DGS 工业管线（LWL & FUNES）</h3>
-            <div class="case-metric">数月 → 数周 / 40MB</div>
-            <p>照片级还原德国露天博物馆、庞贝与山西小西天悬塑，实景类文旅降本最猛核武器。</p>
+          <div class="case-thumb">
+            <img src="images/03_3dgs.jpg" alt="3DGS 古建彩塑实景重建视觉示意" />
+            <span class="case-thumb-tag">03 · 实景古建与文博 XR 重建</span>
           </div>
-          <div class="case-footer"><span>点击直达实时 3D 浏览演示</span><span>→</span></div>
+          <div class="case-body">
+            <div>
+              <h3>3DGS 工业管线（LWL & FUNES）</h3>
+              <div class="case-metric">数月 → 数周 / 40MB</div>
+              <p>照片级还原德国露天博物馆、庞贝与山西小西天悬塑，实景文博降本最猛核武器。</p>
+            </div>
+            <div class="case-footer"><span>展开详解与实时 3D 体验</span><span>→</span></div>
+          </div>
         </div>
 
         <div class="card case-card" onclick="openCase(3)">
-          <div>
-            <span class="badge badge-teal">04 · 本地端侧实时交互数字人</span>
-            <h3>NVIDIA ACE + UE MetaHuman</h3>
-            <div class="case-metric">零云端延迟 / 严格史实</div>
-            <p>展馆本地 RTX 显卡直接驱动超写实历史人物实时对话与微表情，吊打云端套壳语音盒。</p>
+          <div class="case-thumb">
+            <img src="images/04_ace_human.jpg" alt="NVIDIA ACE 本地交互数字人视觉示意" />
+            <span class="case-thumb-tag">04 · 本地端侧实时交互数字人</span>
           </div>
-          <div class="case-footer"><span>点击看端侧架构与官方演示</span><span>→</span></div>
+          <div class="case-body">
+            <div>
+              <h3>NVIDIA ACE + UE MetaHuman</h3>
+              <div class="case-metric">零云端延迟 / 严格史实</div>
+              <p>展馆本地 RTX 显卡驱动超写实历史人物自由对话与微表情，吊打云端语音套壳盒。</p>
+            </div>
+            <div class="case-footer"><span>展开端侧架构与展馆应用</span><span>→</span></div>
+          </div>
         </div>
 
         <div class="card case-card" onclick="openCase(4)">
-          <div>
-            <span class="badge badge-gold">05 · 空间影院与快速预演</span>
-            <h3>PICO Seedance Space + CLI</h3>
-            <div class="case-metric">180° 立体 16K / 15分钟原型</div>
-            <p>直出双目立体空间视频，破解 VR 影院换片慢死局；自然语言快速出空间白模给甲方拍板。</p>
+          <div class="case-thumb">
+            <img src="images/05_pico_space.jpg" alt="180度立体空间影院视觉示意" />
+            <span class="case-thumb-tag">05 · 空间影院与快速预演</span>
           </div>
-          <div class="case-footer"><span>点击看适用边界与演示入口</span><span>→</span></div>
+          <div class="case-body">
+            <div>
+              <h3>PICO Seedance Space + CLI</h3>
+              <div class="case-metric">180° 立体 16K / 15分钟原型</div>
+              <p>直出双目立体空间视频，破解 VR 影院换片慢死局；自然语言快速出空间白模拍板。</p>
+            </div>
+            <div class="case-footer"><span>展开适用边界与实测详情</span><span>→</span></div>
+          </div>
         </div>
 
         <div class="card case-card" onclick="openCase(5)">
-          <div>
-            <span class="badge badge-teal">06 · 实时舞美与商业影像</span>
-            <h3>UE + TouchDesigner + 商业影视</h3>
-            <div class="case-metric">周期 -70%~90% / 成本 -60%+</div>
-            <p>音频与动捕 30+ FPS 实时驱动异形 LED 大屏；参考图控帧工业化量产文旅宣传片与微短剧。</p>
+          <div class="case-thumb">
+            <img src="images/06_stage_live.jpg" alt="实时演艺舞美大屏视觉示意" />
+            <span class="case-thumb-tag">06 · 实时舞美与商业影像</span>
           </div>
-          <div class="case-footer"><span>点击看工作流与行业基准</span><span>→</span></div>
+          <div class="case-body">
+            <div>
+              <h3>UE + TouchDesigner + 商业影视</h3>
+              <div class="case-metric">周期 -70%~90% / 成本 -60%+</div>
+              <p>音频与动捕 30+ FPS 实时驱动异形 LED 大屏；参考图控帧工业化量产文旅宣传片。</p>
+            </div>
+            <div class="case-footer"><span>展开舞美与商业片基准</span><span>→</span></div>
+          </div>
         </div>
       </div>
     </section>
@@ -1052,63 +985,63 @@
           <div class="bar-track-row">
             <span style="color:var(--text-muted)">传统实拍/CG</span>
             <div class="bar-bg"><div class="bar-fill-old" style="width:100%"></div></div>
-            <span style="color:var(--text-secondary)">3–6 周</span>
+            <span style="color:var(--text-body)">3–6 周</span>
           </div>
           <div class="bar-track-row">
-            <span style="color:var(--accent-gold)">新一代管线</span>
+            <span style="color:var(--accent-rose); font-weight:600;">新一代管线</span>
             <div class="bar-bg"><div class="bar-fill-new" style="width:18%"></div></div>
-            <span style="color:var(--accent-teal); font-weight:700">3–5 天</span>
+            <span style="color:var(--accent-jade); font-weight:700">3–5 天</span>
           </div>
         </div>
 
         <div class="bar-item">
           <div class="bar-header">
-            <span class="bar-title">2. 实景古建 / 博物馆高精度 XR 场景搭建</span>
-            <span class="bar-delta">跳过手工拓扑与贴图，真实感反超传统多边形</span>
+            <span class="bar-title">2. 实景古建 / 城市展馆高精度 XR 场景搭建</span>
+            <span class="bar-delta">跳过手工拓扑与贴图，光影质感反超传统多边形</span>
           </div>
           <div class="bar-track-row">
             <span style="color:var(--text-muted)">传统扫描修模</span>
             <div class="bar-bg"><div class="bar-fill-old" style="width:100%"></div></div>
-            <span style="color:var(--text-secondary)">2–4 个月</span>
+            <span style="color:var(--text-body)">2–4 个月</span>
           </div>
           <div class="bar-track-row">
-            <span style="color:var(--accent-gold)">3DGS 管线</span>
+            <span style="color:var(--accent-rose); font-weight:600;">3DGS 管线</span>
             <div class="bar-bg"><div class="bar-fill-new" style="width:24%"></div></div>
-            <span style="color:var(--accent-teal); font-weight:700">1–3 周</span>
+            <span style="color:var(--accent-jade); font-weight:700">1–3 周</span>
           </div>
         </div>
 
         <div class="bar-item">
           <div class="bar-header">
-            <span class="bar-title">3. 大空间 LBE / 展馆前期方案预演（给甲方戴头显拍板）</span>
-            <span class="bar-delta">砍掉最大内耗：避免做到一半甲方推翻重来</span>
+            <span class="bar-title">3. 大空间 LBE / 新展项前期方案预演（给甲方戴头显拍板）</span>
+            <span class="bar-delta">砍掉最大内耗：避免做到一半推翻重来</span>
           </div>
           <div class="bar-track-row">
             <span style="color:var(--text-muted)">传统引擎立项</span>
             <div class="bar-bg"><div class="bar-fill-old" style="width:100%"></div></div>
-            <span style="color:var(--text-secondary)">3–4 周</span>
+            <span style="color:var(--text-body)">3–4 周</span>
           </div>
           <div class="bar-track-row">
-            <span style="color:var(--accent-gold)">白模预演闭环</span>
+            <span style="color:var(--accent-rose); font-weight:600;">白模预演闭环</span>
             <div class="bar-bg"><div class="bar-fill-new" style="width:16%"></div></div>
-            <span style="color:var(--accent-teal); font-weight:700">3–5 天</span>
+            <span style="color:var(--accent-jade); font-weight:700">3–5 天</span>
           </div>
         </div>
 
         <div class="bar-item">
           <div class="bar-header">
-            <span class="bar-title">4. 坐姿 VR 影院 / 沉浸式演艺内容焕新（3DoF 观影）</span>
-            <span class="bar-delta">支持月度/季度换片，破除“看一次绝不二刷”</span>
+            <span class="bar-title">4. 坐姿 VR 影院 / 沉浸剧场内容换片（3DoF 观影）</span>
+            <span class="bar-delta">支持月度/季度换片，盘活复购率</span>
           </div>
           <div class="bar-track-row">
             <span style="color:var(--text-muted)">传统 CG 渲染</span>
             <div class="bar-bg"><div class="bar-fill-old" style="width:100%"></div></div>
-            <span style="color:var(--text-secondary)">50万–500万</span>
+            <span style="color:var(--text-body)">50万–500万</span>
           </div>
           <div class="bar-track-row">
-            <span style="color:var(--accent-gold)">180°空间生成</span>
+            <span style="color:var(--accent-rose); font-weight:600;">180°空间生成</span>
             <div class="bar-bg"><div class="bar-fill-new" style="width:22%"></div></div>
-            <span style="color:var(--accent-teal); font-weight:700">成本降一个量级</span>
+            <span style="color:var(--accent-jade); font-weight:700">成本降一个量级</span>
           </div>
         </div>
       </div>
@@ -1117,27 +1050,27 @@
     <!-- 屏 06：务实避坑 -->
     <section class="slide" id="s6">
       <div class="eyebrow"><span class="eyebrow-num">06 / 10</span> 务实避坑与人机红线</div>
-      <h2>不画大饼：今天依然会翻车的三大隐性成本</h2>
-      <p class="lead">懂行的人都清楚，前沿技术绝不是“一键生成、零成本交付”。避开以下三个大坑，才是真专业。</p>
+      <h2>不画大饼：今天依然会踩坑的三大隐性成本</h2>
+      <p class="lead">真正懂制作的人都知道，技术不是“一键替代”。提前看清隐性成本，才能守住万像的品质口碑。</p>
 
       <div class="grid-3">
         <div class="card">
           <span class="badge badge-coral">隐性税 01 · 3D 清洗税</span>
           <h3>30 秒出模，3 小时返工</h3>
-          <p>Meshy / Tripo / Rodin 生成的模型普遍存在“面条布线”、碎块多、死光烘焙在贴图里。美术在 Blender 中减面重拓扑往往需 <strong>1–3 小时/件</strong>。</p>
-          <p style="margin-top:10px; color:#fff; font-weight:600;">→ 红线：只做白模与远景道具，近景主角与文物必用扫描或精修。</p>
+          <p>Meshy / Tripo / Rodin 生成的模型普遍存在“面条布线”、碎块多、死光烘焙在贴图里，美术在 Blender 中减面重拓扑需 <strong>1–3 小时/件</strong>。</p>
+          <p style="margin-top:10px; color:var(--text-ink); font-weight:600;">→ 红线：只做白模与远景道具，近景主角与文物必用扫描或精修。</p>
         </div>
         <div class="card">
           <span class="badge badge-coral">隐性税 02 · 影像修改税</span>
           <h3>抽卡失控与“廉价塑料感”</h3>
-          <p>视频初稿极快，但消除闪烁、结构畸变、保持角色镜头连贯性仍需严格控制。专业级商业产出中，<strong>94% 采用参考图控帧</strong>而非盲目文生视频。</p>
-          <p style="margin-top:10px; color:#fff; font-weight:600;">→ 红线：资深导演把控审美、分镜与调色，技术只是放大器。</p>
+          <p>视频初稿极快，但消除闪烁、结构畸变、保持角色连贯性仍需严格控制。专业级商业产出中，<strong>94% 采用参考图控帧</strong>而非盲目文生视频。</p>
+          <p style="margin-top:10px; color:var(--text-ink); font-weight:600;">→ 红线：资深导演把控审美、分镜与调色，决定作品高级感。</p>
         </div>
         <div class="card">
           <span class="badge badge-coral">隐性税 03 · 帧率与防撞死线</span>
           <h3>重交互绝不可托管给代理</h3>
-          <p>VR 一体机必须死守 <strong>72–90 FPS</strong>，否则游客必眩晕；大空间多人防撞、物理边界校准与内存泄漏排查，无法靠自然语言直接生成交付。</p>
-          <p style="margin-top:10px; color:#fff; font-weight:600;">→ 红线：资深引擎主程必须死守底层架构与性能验收。</p>
+          <p>VR 一体机必须死守 <strong>72–90 FPS</strong>，否则游客必眩晕；大空间多人防撞、5G 推流与多感官同步，必须由资深主程把关。</p>
+          <p style="margin-top:10px; color:var(--text-ink); font-weight:600;">→ 红线：引擎主程死守底层架构、合批优化与现场联调。</p>
         </div>
       </div>
     </section>
@@ -1145,128 +1078,128 @@
     <!-- 屏 07：未来 18 个月演进 -->
     <section class="slide" id="s7">
       <div class="eyebrow"><span class="eyebrow-num">07 / 10</span> 时代演进与未来潜力</div>
-      <h2>为什么必须现在卡位？看清 2026 → 2028 三级跃迁</h2>
-      <p class="lead">今天搭建模块化管线，不是买断某个工具，而是为了让万象在 2027 年“世界模型”爆发时无缝承接红利。</p>
+      <h2>看清 2026 → 2028 三级跃迁：为什么必须现在卡位？</h2>
+      <p class="lead">今天搭建模块化管线，是为了让万像在 2027 年“世界模型”进入商用期时，第一时间无缝承接红利。</p>
 
       <div class="timeline-grid">
         <div class="timeline-card">
           <div class="timeline-year">2026 Q4 · 当下成熟期</div>
-          <p style="font-size:0.86rem; color:var(--text-secondary);">已经跑通、立刻可以赚钱的能力</p>
+          <p style="font-size:0.86rem; color:var(--text-muted);">已经跑通、立刻可以赋能业务的能力</p>
           <ul class="timeline-list">
-            <li><strong>3DGS 实景重建</strong>全面商用，数周还原古建</li>
+            <li><strong>3DGS 实景重建</strong>全面商用，数周还原古建与展厅</li>
             <li><strong>4K 商业影像 / 180° 空间视频</strong>进入量产</li>
-            <li><strong>3–5 天白模预演</strong>成为大项目抢单利器</li>
-            <li><strong>本地 RTX 端侧数字人</strong>稳定落地展馆</li>
+            <li><strong>3–5 天白模预演</strong>成为大项目竞标利器</li>
+            <li><strong>本地 RTX 端侧数字人</strong>稳定落地博物馆</li>
           </ul>
         </div>
 
         <div class="timeline-card highlight">
           <div class="timeline-year">2027 · 代际拐点期</div>
-          <p style="font-size:0.86rem; color:#F3D1A0;">交互式世界模型逼近商用临界点</p>
+          <p style="font-size:0.86rem; color:var(--accent-rose); font-weight:600;">交互式世界模型逼近商用临界点</p>
           <ul class="timeline-list">
             <li><strong>World Labs Atlas</strong>：数张照片直出可导出网格的 3D 空间</li>
             <li><strong>Google Genie 3 / 4</strong>：实时生成带物理规律的可行走交互世界</li>
-            <li>AI 3D 原生洁净四边面与自动绑定大幅降低“清洗税”</li>
+            <li>原生洁净四边面与自动绑定大幅降低“清洗税”</li>
           </ul>
         </div>
 
         <div class="timeline-card">
           <div class="timeline-year">2028+ · 终局新常态</div>
-          <p style="font-size:0.86rem; color:var(--text-secondary);">文旅内容彻底从“预制”走向“演化”</p>
+          <p style="font-size:0.86rem; color:var(--text-muted);">文旅体验彻底从“预制”走向“演化”</p>
           <ul class="timeline-list">
             <li>传统引擎渲染与生成式世界深度融合</li>
-            <li>展馆与景区实现<strong>千人千面、实时生长</strong>的活体验</li>
+            <li>展馆与 CAVE 实现<strong>千人千面、实时生长</strong>的活体验</li>
             <li>轻量化 AR/MR 眼镜普及，空间智能伴游成标配</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- 屏 08：万象怎么干 · 四条管线 -->
+    <!-- 屏 08：万像演进路径 · 四条管线 -->
     <section class="slide" id="s8">
-      <div class="eyebrow"><span class="eyebrow-num">08 / 10</span> 万象演进路径</div>
-      <h2>四条账算得清的模块化业务管线（点击切换）</h2>
-      <p class="lead">不搞大而空的单一模式，按万象可承接的真实商业交付形态，精准匹配工具链与人机分工。</p>
+      <div class="eyebrow"><span class="eyebrow-num">08 / 10</span> 万像定制路径</div>
+      <h2>精准对接万像现有业务的四条演进管线（点击切换）</h2>
+      <p class="lead">围绕万像的<strong>城市级展馆、CAVE 全景空间、《临境·山海经》XR 沉浸探索中心</strong>与文旅 IP 衍生，逐一落地。</p>
 
       <div class="tab-bar" id="pipeTabs">
-        <button class="tab-btn active" onclick="switchPipe(0)">管线 1 · 实景空间重建</button>
-        <button class="tab-btn" onclick="switchPipe(1)">管线 2 · 巨幕 / 影院 / 舞美</button>
-        <button class="tab-btn" onclick="switchPipe(2)">管线 3 · LBE 大空间与交互展陈</button>
-        <button class="tab-btn" onclick="switchPipe(3)">管线 4 · 文旅影像与 IP 衍生</button>
+        <button class="tab-btn active" onclick="switchPipe(0)">管线 1 · 实景展馆与古建重建</button>
+        <button class="tab-btn" onclick="switchPipe(1)">管线 2 · CAVE 活空间与沉浸影院</button>
+        <button class="tab-btn" onclick="switchPipe(2)">管线 3 · XR 全感大空间提速</button>
+        <button class="tab-btn" onclick="switchPipe(3)">管线 4 · 山海经 IP 衍生与宣发</button>
       </div>
 
       <div class="tab-panel active" id="pipe-0">
-        <h3>管线 1：实景古建 / 遗址 / 博物馆 XR 漫游</h3>
-        <p style="color:var(--text-secondary); margin-top:6px;">适用：历史古建、非开放文物保护区、景区实景数字孪生与线上线下联动漫游。</p>
+        <h3>管线 1：城市展馆 / 文博古建 3DGS 实景重建</h3>
+        <p style="color:var(--text-body); margin-top:6px;">契合万像基因：赋能青啤/奥帆/规划馆级别的城市展馆升级与非开放古建、研学遗址数字化。</p>
         <div class="pipe-grid">
           <div class="pipe-box">
-            <div class="pipe-box-label" style="color:var(--accent-gold)">核心技术组合</div>
-            <p style="font-size:0.9rem;">无人机 + 手持 SLAM（XGRIDS）采集 → 智能语义去行人/去噪 → <strong>3DGS 训练与 .sog 压缩</strong> → Unreal（Volinga）/ Unity 叠加热点交互与音频。</p>
+            <div class="pipe-box-label" style="color:var(--accent-rose)">核心技术组合</div>
+            <p style="font-size:0.9rem;">无人机 + 手持 SLAM（XGRIDS）采集 → 智能语义去行人/去噪 → <strong>3DGS 训练与 .sog 压缩</strong> → Unreal（Volinga）/ Unity 叠加交互与本地 NVIDIA ACE 历史数字人。</p>
           </div>
           <div class="pipe-box">
-            <div class="pipe-box-label" style="color:var(--accent-teal)">商业与效率价值</div>
-            <p style="font-size:0.9rem;">周期从<strong>数月压缩至数周</strong>；照片级保留真实光影、植被与复杂雕花细节，单景点可压至 40–100MB 支持网页与头显流畅漫游。</p>
+            <div class="pipe-box-label" style="color:var(--accent-jade)">商业与效率价值</div>
+            <p style="font-size:0.9rem;">场景重建周期从<strong>数月缩至数周</strong>；照片级还原光影与细节，且单景点压至 40–100MB 即可实现线上小程序 + 线下展馆双端联动。</p>
           </div>
           <div class="pipe-box" style="grid-column: 1 / -1;">
-            <div class="pipe-box-label" style="color:var(--accent-coral)">人工兜底红线</div>
-            <p style="font-size:0.9rem;">文保级 1:1 测绘档案（CAD/点云）与公众展示级 3DGS 资产分开留底；引擎端碰撞体、防穿模与叙事动线必须由团队精调。</p>
+            <div class="pipe-box-label" style="color:var(--accent-coral)">万像品质红线</div>
+            <p style="font-size:0.9rem;">文保级 1:1 测绘数据与公众展示级 3DGS 分开留底；数字人史实口径采用本地 RAG 强围栏，确保零失误。</p>
           </div>
         </div>
       </div>
 
       <div class="tab-panel" id="pipe-1">
-        <h3>管线 2：沉浸影院 / 球幕裸眼 3D / 实景演艺舞美</h3>
-        <p style="color:var(--text-secondary); margin-top:6px;">适用：景区 3DoF VR 影院、球幕与裸眼 3D 地标大屏、夜游实景演艺 LED 舞美。</p>
+        <h3>管线 2：《入卷》CAVE 活空间升级与 180° 空间影院</h3>
+        <p style="color:var(--text-body); margin-top:6px;">契合万像基因：把现有 CAVE 全景空间、地标大屏与沉浸演艺，升级为“常换常新、游客愿意二刷”的艺术场域。</p>
         <div class="pipe-grid">
           <div class="pipe-box">
-            <div class="pipe-box-label" style="color:var(--accent-gold)">核心技术组合</div>
-            <p style="font-size:0.9rem;">编剧分镜 → <strong>180° 立体 3D 视频生成（Seedance Space）</strong>；或 <strong>Unreal + TouchDesigner + StreamDiffusionTD</strong> 实时音频/动捕驱动异形 LED 大屏。</p>
+            <div class="pipe-box-label" style="color:var(--accent-rose)">核心技术组合</div>
+            <p style="font-size:0.9rem;">对标 Dataland 与实时舞美：采用 <strong>Unreal + TouchDesigner + StreamDiffusionTD</strong> 打造实时演化 CAVE 空间；同步布局 <strong>180° 立体 3D 视频（Seedance Space）</strong> 支撑轻交互 VR 影院换片。</p>
           </div>
           <div class="pipe-box">
-            <div class="pipe-box-label" style="color:var(--accent-teal)">商业与效率价值</div>
-            <p style="font-size:0.9rem;">绕开昂贵渲染农场，内容成本下降 <strong>60%–80%</strong>；使 VR 影院具备月度/季度高频换片能力，彻底盘活复购率。</p>
+            <div class="pipe-box-label" style="color:var(--accent-jade)">商业与效率价值</div>
+            <p style="font-size:0.9rem;">彻底打破“买断一段视频循环播”的疲态，内容成本下降 <strong>60%–80%</strong>，轻松实现按四季、节庆推出限定主题展，大幅拉升复购与小红书打卡传播。</p>
           </div>
           <div class="pipe-box" style="grid-column: 1 / -1;">
-            <div class="pipe-box-label" style="color:var(--accent-coral)">人工兜底红线</div>
-            <p style="font-size:0.9rem;">资深影视导演把控视听节奏、防眩晕运镜设计与空间音频混音；现场 LED 异形像素映射与播控稳定性由工程团队联调。</p>
+            <div class="pipe-box-label" style="color:var(--accent-coral)">万像品质红线</div>
+            <p style="font-size:0.9rem;">由万像资深导演把控东方美学与视听节奏，杜绝廉价 AI 霓虹感，保持高端美术馆级的艺术克制与视觉高级感。</p>
           </div>
         </div>
       </div>
 
       <div class="tab-panel" id="pipe-2">
-        <h3>管线 3：6DoF LBE 大空间与强交互展陈</h3>
-        <p style="color:var(--text-secondary); margin-top:6px;">适用：商业综合体/景区多人自由行走大空间、博物馆沉浸式互动展厅。</p>
+        <h3>管线 3：《临境》系列 XR 全感大空间研发提速</h3>
+        <p style="color:var(--text-body); margin-top:6px;">契合万像基因：在《临境·山海经》之后，让第二展、第三展的立项预演与多城复制速度翻倍。</p>
         <div class="pipe-grid">
           <div class="pipe-box">
-            <div class="pipe-box-label" style="color:var(--accent-gold)">核心技术组合</div>
-            <p style="font-size:0.9rem;"><strong>预演</strong>：WebXR / PICO CLI + World Labs Atlas（3–5 天出白模）；<strong>中期</strong>：Meshy/Tripo（远景道具）+ Unity CLI/MCP 辅编；<strong>交互</strong>：本地 NVIDIA ACE 数字人。</p>
+            <div class="pipe-box-label" style="color:var(--accent-rose)">核心技术组合</div>
+            <p style="font-size:0.9rem;"><strong>预演</strong>：WebXR / PICO CLI + World Labs Atlas（3–5 天出可试玩灰盒）；<strong>生产</strong>：Meshy/Tripo（中远景道具）+ Unity CLI/MCP 辅编；<strong>交互</strong>：本地端侧 NPC 语音互动。</p>
           </div>
           <div class="pipe-box">
-            <div class="pipe-box-label" style="color:var(--accent-teal)">商业与效率价值</div>
-            <p style="font-size:0.9rem;">前期提案与甲方体验确认周期缩短 <strong>70%+</strong>，把最大成本黑洞（中途推翻重做）锁死在白模阶段；基础脚本与多语种提效 200%+。</p>
+            <div class="pipe-box-label" style="color:var(--accent-jade)">商业与效率价值</div>
+            <p style="font-size:0.9rem;">新主题提案与体验验证周期缩短 <strong>70%+</strong>，把最大成本黑洞（做到一半推翻重做）消灭在白模阶段；加速万像 XR 沉浸探索中心的全国复制。</p>
           </div>
           <div class="pipe-box" style="grid-column: 1 / -1;">
-            <div class="pipe-box-label" style="color:var(--accent-coral)">人工兜底红线</div>
-            <p style="font-size:0.9rem;">近景核心资产与角色绑定由专业美术完成；主程死守 <strong>72–90 FPS 帧率合批优化</strong>、大空间多人防撞与物理定位校准。</p>
+            <div class="pipe-box-label" style="color:var(--accent-coral)">万像品质红线</div>
+            <p style="font-size:0.9rem;">核心神兽/主角建模与绑定由万像 CG 团队精修；主程死守 <strong>72–90 FPS 帧率</strong>、5G 推流稳定性与风雨热浪全感装置的毫秒级同步。</p>
           </div>
         </div>
       </div>
 
       <div class="tab-panel" id="pipe-3">
-        <h3>管线 4：文旅全案营销与城市 IP 衍生影像</h3>
-        <p style="color:var(--text-secondary); margin-top:6px;">适用：城市/景区概念宣传片、文旅微短剧、节庆高频换新物料与出海多语种宣发。</p>
+        <h3>管线 4：万像原创 IP 衍生影像与城市文旅宣发</h3>
+        <p style="color:var(--text-body); margin-top:6px;">契合万像基因：放大《山海经》等自有 IP 声量，以极低边际成本生产爆款短视频、先导片与城市级文旅宣传片。</p>
         <div class="pipe-grid">
           <div class="pipe-box">
-            <div class="pipe-box-label" style="color:var(--accent-gold)">核心技术组合</div>
-            <p style="font-size:0.9rem;">搭建项目专属“私域视觉风格参考库” → 锁帧生图 → <strong>图生视频（Veo / Seedance / Kling 等）</strong> → 智能配乐与多语种口型本地化。</p>
+            <div class="pipe-box-label" style="color:var(--accent-rose)">核心技术组合</div>
+            <p style="font-size:0.9rem;">沉淀万像专属“东方美学视觉风格参考库” → 锁帧生图 → <strong>图生视频（Veo / Seedance / Kling 等）</strong> → 空间配乐与多语种出海本地化。</p>
           </div>
           <div class="pipe-box">
-            <div class="pipe-box-label" style="color:var(--accent-teal)">商业与效率价值</div>
-            <p style="font-size:0.9rem;">交付周期从 <strong>3–6 周缩至数天</strong>，成本下降 <strong>60%–80%</strong>，可极低边际成本承接景区四季/节庆高频内容运维。</p>
+            <div class="pipe-box-label" style="color:var(--accent-jade)">商业与效率价值</div>
+            <p style="font-size:0.9rem;">商业级宣传片与 IP 微短剧周期从 <strong>3–6 周缩至数天</strong>，成本下降 <strong>60%–80%</strong>，持续为线下 XR 探索中心与展馆导流获客。</p>
           </div>
           <div class="pipe-box" style="grid-column: 1 / -1;">
-            <div class="pipe-box-label" style="color:var(--accent-coral)">人工兜底红线</div>
-            <p style="font-size:0.9rem;">严格把控史实文化口径，杜绝服饰器物穿帮；核心商业资产保留创作留痕与 C2PA 版权溯源凭证，电影级剪辑调色定稿。</p>
+            <div class="pipe-box-label" style="color:var(--accent-coral)">万像品质红线</div>
+            <p style="font-size:0.9rem;">文化典故与服化道严格人工终审；核心商业资产保留创作留痕与 C2PA 版权溯源，确保电影级调色质感。</p>
           </div>
         </div>
       </div>
@@ -1274,24 +1207,24 @@
 
     <!-- 屏 09：组织升级与轻资产算力账单 -->
     <section class="slide" id="s9">
-      <div class="eyebrow"><span class="eyebrow-num">09 / 10</span> 组织升级与投入账单</div>
-      <h2>轻资产启动：4–6 人精锐小队 + 透明算力成本</h2>
-      <p class="lead">不需要养几十人的重外包团队，更不需要百万级自建算力集群。高人才密度 + 轻量本地算力即可跑通。</p>
+      <div class="eyebrow"><span class="eyebrow-num">09 / 10</span> 组织升级与轻资产账单</div>
+      <h2>轻盈启动：4–6 人先锋小队 + 透明算力投入</h2>
+      <p class="lead">无需推倒现有团队，更无需百万级自建算力集群。在万像内部抽出 4–6 人组建先锋小队，轻资产即可跑通。</p>
 
       <div class="grid-2">
         <div class="card">
-          <span class="badge badge-gold">精锐导演制小队（撬动原 15–20 人产能）</span>
+          <span class="badge badge-rose">精锐导演制小队（撬动原 15–20 人产能）</span>
           <h3>核心编制：4–6 人</h3>
           <ul class="timeline-list" style="margin-top:14px;">
-            <li><strong>总导演 / 艺术总监（1 人）</strong>：把控世界观、文化审美、视听叙事与最终品质验收，决定作品高级感。</li>
-            <li><strong>前沿管线工程师 / TA（2 人）</strong>：负责 3DGS 重建、视觉生成工作流、Blender 自动化清洗脚本与前沿工具跟踪。</li>
-            <li><strong>引擎架构主程（1–2 人）</strong>：负责 Unity / Unreal 底层架构、审核代理生成代码、死守 72–90 FPS 帧率与联调底线。</li>
+            <li><strong>视觉总导演（1 人）</strong>：延续万像高审美标准，把控世界观、文化质感、视听叙事与最终验收。</li>
+            <li><strong>前沿管线工程师 / TA（2 人）</strong>：负责 3DGS 重建、实时光影与生成工作流、Blender 自动化清洗脚本。</li>
+            <li><strong>引擎架构主程（1–2 人）</strong>：统筹 Unity / Unreal 底层架构、审核代理代码、死守帧率与多感官联调底线。</li>
           </ul>
         </div>
 
         <div class="card">
-          <span class="badge badge-teal">启动期真实算力与硬件账单（估算）</span>
-          <h3>无需自建重算力集群</h3>
+          <span class="badge badge-jade">启动期真实算力与硬件账单（估算）</span>
+          <h3>轻资产投入，可控可算</h3>
           <table class="budget-table">
             <thead>
               <tr>
@@ -1303,23 +1236,23 @@
             <tbody>
               <tr>
                 <td>本地图形工作站</td>
-                <td>1–2 台 RTX 4090/5090 级（跑 3DGS / ACE 数字人 / 引擎）</td>
+                <td>1–2 台 RTX 4090/5090 级（跑 3DGS / ACE 数字人 / 实时舞美）</td>
                 <td>3–5 万 / 台</td>
               </tr>
               <tr>
                 <td>云端生成 API</td>
-                <td>视频/3D/大模型按量计费（单条商业片或测试项）</td>
+                <td>视频/3D/大模型按量计费（单条商业片或样板测试）</td>
                 <td>数百–数千元/项</td>
               </tr>
               <tr>
                 <td>实景采集外设</td>
-                <td>行业无人机 + 手持 SLAM（初期可租赁，项目回本再购）</td>
+                <td>行业无人机 + 手持 SLAM（初期按项租赁，回本再购）</td>
                 <td>按项租赁 / 轻投入</td>
               </tr>
               <tr>
                 <td>测试头显设备</td>
-                <td>主流 MR/VR 样机 2–3 台（用于白模预演与甲方演示）</td>
-                <td>2–4 万元</td>
+                <td>复用万像现有 PICO 矩阵，少量增配前沿旗舰样机</td>
+                <td>极低增量</td>
               </tr>
             </tbody>
           </table>
@@ -1331,40 +1264,40 @@
     <section class="slide" id="s10">
       <div class="eyebrow"><span class="eyebrow-num">10 / 10</span> 90 天行动纲领</div>
       <h2>低成本试错、90 天见效的落地节奏与三条底线</h2>
-      <p class="lead">先用小投入跑通内部样板、算出真实成本，再把“降维响应速度”变成万象对外抢单的新名片。</p>
+      <p class="lead">先用小投入跑通内部样板、算出真实成本，再把“常换常新与降维速度”变成万像对外竞标的新王牌。</p>
 
       <div class="grid-3" style="margin-bottom:24px;">
         <div class="card">
-          <span class="badge badge-gold">第 1–30 天 · 样板验证</span>
+          <span class="badge badge-rose">第 1–30 天 · 样板验证</span>
           <h3>跑通 2 个内部硬核样板</h3>
-          <p>① 选一处本地实景古建/展厅跑通 <strong>3DGS 漫游</strong>；② 制作一条 2–3 分钟 <strong>文旅概念片或 180° 空间演示片</strong>。真实摸底内部工时与隐性成本。</p>
+          <p>① 选一处青岛本地地标/展厅跑通 <strong>3DGS 实景漫游</strong>；② 围绕《山海经》或新主题制作 1 条 <strong>2 分钟高质感概念片 / 实时 CAVE 小样</strong>，摸清真实工时与隐性税。</p>
         </div>
         <div class="card">
-          <span class="badge badge-teal">第 31–60 天 · 标准沉淀</span>
+          <span class="badge badge-jade">第 31–60 天 · 标准沉淀</span>
           <h3>固化 SOP 与可替换资产库</h3>
-          <p>沉淀万象自有的风格参考库、Blender 清洗脚本与引擎模板。坚持<strong>工具可替换原则</strong>，资产统一按 <code>.ply/.sog/.fbx/.gltf/MP4</code> 工业标准沉淀。</p>
+          <p>沉淀万像自有的东方美学参考库、Blender 清洗脚本与引擎模板。坚持<strong>工具可替换原则</strong>，资产统一按 <code>.ply/.sog/.fbx/.gltf/MP4</code> 工业标准沉淀。</p>
         </div>
         <div class="card">
-          <span class="badge badge-gold">第 61–90 天 · 抢单升级</span>
-          <h3>用新速度打赢商业竞标</h3>
-          <p>对外打出<strong>“3–5 天拿出可戴头显体验的空间预演”</strong>抢单利器；向存量客户推出<strong>“低成本季更/节庆焕新”</strong>订阅运维服务。</p>
+          <span class="badge badge-rose">第 61–90 天 · 商业变现</span>
+          <h3>用新速度打赢下一轮增长</h3>
+          <p>对外竞标打出<strong>“3–5 天交付可体验空间预演”</strong>王牌；向存量展馆与探索中心推出<strong>“低成本季更/节庆焕新”</strong>服务，把工程收入升级为持续运维收入。</p>
         </div>
       </div>
 
-      <div class="card" style="border-color: var(--border-strong); background: linear-gradient(135deg, rgba(217,160,91,0.08), var(--bg-surface));">
-        <h3 style="margin-bottom:12px;">万象必须守住的三条商业底线</h3>
+      <div class="card" style="border-color: var(--border-warm); background: linear-gradient(135deg, #FFFBF8, #FFFFFF);">
+        <h3 style="margin-bottom:14px;">万像文化必须守住的三条商业底线</h3>
         <div class="grid-3">
           <div>
-            <strong style="color:var(--accent-gold); font-size:0.9rem;">01 · 版权与合规底线</strong>
-            <p style="font-size:0.86rem; margin-top:4px;">商用模型授权清晰，核心作品保留完整创作过程与 C2PA 溯源凭证。</p>
+            <strong style="color:var(--accent-rose); font-size:0.9rem;">01 · 版权与合规底线</strong>
+            <p style="font-size:0.86rem; margin-top:4px;">商用模型授权清晰，核心作品保留完整创作留痕与 C2PA 溯源凭证。</p>
           </div>
           <div>
-            <strong style="color:var(--accent-gold); font-size:0.9rem;">02 · 文化与史实底线</strong>
-            <p style="font-size:0.86rem; margin-top:4px;">历史年代、服饰器物、民俗口径坚持专业人工终审与知识库强约束。</p>
+            <strong style="color:var(--accent-rose); font-size:0.9rem;">02 · 文化与审美底线</strong>
+            <p style="font-size:0.86rem; margin-top:4px;">历史典故、东方美学与服化道坚持资深导演人工终审，拒绝廉价生成味。</p>
           </div>
           <div>
-            <strong style="color:var(--accent-gold); font-size:0.9rem;">03 · 体验与口碑底线</strong>
-            <p style="font-size:0.86rem; margin-top:4px;">文保复刻必用实扫，头显死守 72–90 FPS 红线，绝不用粗糙半成品砸招牌。</p>
+            <strong style="color:var(--accent-rose); font-size:0.9rem;">03 · 体验与口碑底线</strong>
+            <p style="font-size:0.86rem; margin-top:4px;">文保复刻必用实扫，头显死守 72–90 FPS 红线，绝不用半成品消耗品牌口碑。</p>
           </div>
         </div>
       </div>
@@ -1372,27 +1305,34 @@
   </main>
 
   <footer>
-    万象公司决策参考 · 《下一代文旅生产力：2026–2027 全球前沿技术趋势研报与万象演进路径》<br />
-    单文件离线交互版 · 支持手机/电脑自适应阅读与一键导出 PDF
+    呈阅万像文化决策层 · 《下一代文旅生产力：2026–2027 全球前沿技术趋势与万像演进路径》<br />
+    图文交互画册版 · 手机与电脑双端自适应 · 卡片配图为对应全球标杆之高定场景视觉示意
   </footer>
 
   <!-- 标杆详情模态框 -->
   <div class="modal-backdrop" id="caseModal" onclick="closeModal(event)">
     <div class="modal-box" onclick="event.stopPropagation()">
       <button class="modal-close" onclick="closeCase()">×</button>
-      <span class="badge badge-gold" id="mBadge"></span>
-      <h2 id="mTitle" style="font-size:1.5rem; margin-bottom:6px;"></h2>
-      <div id="mMetric" style="color:var(--accent-gold); font-weight:700; font-size:1.05rem;"></div>
+      <img class="modal-hero-img" id="mImg" src="" alt="" />
+      <div class="modal-content">
+        <span class="badge badge-rose" id="mBadge"></span>
+        <h2 id="mTitle" style="font-size:1.45rem; margin-bottom:6px;"></h2>
+        <div id="mMetric" style="color:var(--accent-jade); font-weight:700; font-size:1rem;"></div>
 
-      <div class="modal-section">
-        <h4>到底怎么干的（核心技术管线）</h4>
-        <p id="mHow" style="font-size:0.9rem; color:#D1D5DB;"></p>
+        <div class="modal-section">
+          <h4>到底怎么干的（核心技术管线）</h4>
+          <p id="mHow" style="font-size:0.9rem; color:var(--text-body);"></p>
+        </div>
+        <div class="modal-section">
+          <h4>对万像文化的直接启示</h4>
+          <p id="mTakeaway" style="font-size:0.9rem; color:var(--text-body);"></p>
+        </div>
+        <div class="modal-section" style="background:#FFFBF8; border-color:var(--border-warm);">
+          <h4>国内免翻墙观摩方式（视频号 / B站 / 小红书直搜）</h4>
+          <p id="mCnSearch" style="font-size:0.86rem; color:var(--text-ink); font-weight:600;"></p>
+        </div>
+        <div class="modal-links" id="mLinks"></div>
       </div>
-      <div class="modal-section">
-        <h4>对万象公司的战略启示</h4>
-        <p id="mTakeaway" style="font-size:0.9rem; color:#D1D5DB;"></p>
-      </div>
-      <div class="modal-links" id="mLinks"></div>
     </div>
   </div>
 
@@ -1422,36 +1362,36 @@
     const nodeInfo = {
       sphere: {
         badge: '全球天花板标杆',
-        badgeClass: 'badge-gold',
+        badgeClass: 'badge-rose',
         title: 'Las Vegas Sphere × DeepMind《绿野仙踪》',
-        desc: '处理 1.2 PB 数据，把 1939 年 4:3 老电影通过 AI 16K 超分 + 270° 画面外绘 + 角色表演补全搬上全球最大 LED 球幕，斩获 PGA 创新奖与 VES 最佳特殊场馆视效奖。这是真正登上顶级商业大屏的生产力革命。'
+        desc: '处理 1.2 PB 数据，把 1939 年 4:3 老电影通过 16K 超分 + 270° 画面外绘 + 角色表演补全搬上全球最大 LED 球幕，斩获 PGA 创新奖与 VES 最佳特殊场馆视效奖。这是真正登上顶级商业大屏的生产力革命。'
       },
       dataland: {
         badge: '全球天花板标杆',
-        badgeClass: 'badge-gold',
+        badgeClass: 'badge-rose',
         title: 'Refik Anadol《Dataland》AI 艺术博物馆',
         desc: '2026 年 6 月洛杉矶开馆。用 5 亿+自然生态数据训练专属模型，结合生物传感与实时算力生成永不重复的声光电嗅觉空间，从根本上破解文旅沉浸展“游客看一次绝不二刷”的死局。'
       },
       '3dgs': {
         badge: '工业级降本利器',
-        badgeClass: 'badge-teal',
+        badgeClass: 'badge-jade',
         title: '3D Gaussian Splatting（3DGS）实景重建',
         desc: '德国 LWL 露天博物馆与 FUNES 古迹库（庞贝、山西小西天）已跑通：无人机+手持激光雷达采集 → 智能去人去噪 → 3DGS 直入 Unreal/Web。将传统数月建模缩至数周，照片级还原复杂雕花与光影。'
       },
       ace: {
         badge: '工业级交互利器',
-        badgeClass: 'badge-teal',
+        badgeClass: 'badge-jade',
         title: 'NVIDIA ACE + Unreal Engine MetaHuman',
         desc: '在展馆本地 RTX 工作站部署轻量小模型与 Audio2Face，实时驱动超写实历史人物唇形与微表情。零云端延迟、不依赖景区弱网、严格 RAG 史实围栏，彻底吊打云端语音套壳盒。'
       },
       pico: {
         badge: '空间影院新物种',
-        badgeClass: 'badge-gold',
+        badgeClass: 'badge-rose',
         title: 'PICO Seedance Space + PICO CLI 0.5.0',
         desc: '直接生成双眼独立渲染、等效中心 16K 的 180° 立体 3D 沉浸视频，大幅压缩坐姿 VR 影院换片成本；配合 CLI 实现 15–30 分钟快速出空间交互原型（仅作预演，不替代正式引擎交付）。'
       },
       pr: {
-        badge: '避坑警示 · 水分重灾区',
+        badge: '避坑警示 · 概念重灾区',
         badgeClass: 'badge-coral',
         title: '国内多数“点云AR / 文旅大模型”PR 案例',
         desc: '常见话术如“1+3+N架构”“数字生命”。剥开包装，底层多为传统 VPS 视觉定位 + 预制固定 AR 动画 + 外部大模型语音套壳，户外强光与弱网下体验折损明显，与“内容生产力革命”无关。'
@@ -1459,7 +1399,7 @@
       scan: {
         badge: '避坑警示 · 概念混淆',
         badgeClass: 'badge-coral',
-        title: '传统三维扫描 MR（被硬贴 AI 标签）',
+        title: '传统三维扫描 MR（被硬贴前沿标签）',
         desc: '如悬空寺“灵境悬空”MR 本身产品扎实，但核心是传统倾斜摄影 + 激光雷达扫描 + 人工精修，并非新一代智能生成管线。决策评估时必须区分“传统数字化”与“前沿生产力升级”。'
       }
     };
@@ -1476,80 +1416,93 @@
     // 6 大标杆详情数据
     const cases = [
       {
+        img: 'images/01_sphere.jpg',
         badge: '01 · 巨幕球幕与经典 IP 焕新',
         title: 'Las Vegas Sphere × Google DeepMind《绿野仙踪》',
         metric: '16K × 16K 巨幕 · 1.2 PB 数据 · PGA & VES 获奖',
-        how: '处理超过 1.2 PB 历史胶片与片场资料，微调 Gemini + Imagen + Veo，执行 16K 电影级超分、270° 画面外绘（Outpainting）与角色表演补全，并与 Digital Domain 等顶级视效团队协同精修；完整保留原版演员人声，交响乐按球幕 16.7 万扬声器重新实录。',
-        takeaway: '证明生成式技术已具备登上全球最严苛 16K 商业大屏的工业画质。国内海量老电影、历史影像、非遗画作与城市档案，均可借此路径重构为高溢价球幕、裸眼 3D 或沉浸光影秀。',
+        how: '处理超过 1.2 PB 历史胶片与片场资料，微调 Gemini + Imagen + Veo，执行 16K 电影级超分、270° 画面外绘（Outpainting）与角色表演补全，并与顶级视效团队协同精修；完整保留原版演员人声，交响乐针对球幕 16.7 万扬声器重新实录。',
+        takeaway: '证明前沿生成技术已具备登上全球最严苛 16K 商业巨幕的画质。万像承接城市展馆、球幕或大型文旅地标项目时，可将老影像、非遗画作与城市历史档案低成本重构为顶级巨幕奇观。',
+        cnSearch: '微信视频号 / B站 / 小红书搜索：「拉斯维加斯 Sphere 绿野仙踪 16K」即可直接观看海量现场震撼实拍',
         links: [
-          { label: 'Google 官方幕后交互专题', url: 'https://behindthecurtain.withgoogle.com/', primary: true },
-          { label: 'Google Cloud 技术解析', url: 'https://blog.google/products/google-cloud/sphere-wizard-of-oz/', primary: false },
-          { label: 'Sphere 官方演出页', url: 'https://www.thesphere.com/shows/wizard-of-oz-experience', primary: false }
+          { label: 'Google 幕后交互专题（海外）', url: 'https://behindthecurtain.withgoogle.com/', primary: true },
+          { label: 'Sphere 官方演出页（海外）', url: 'https://www.thesphere.com/shows/wizard-of-oz-experience', primary: false }
         ]
       },
       {
+        img: 'images/02_dataland.jpg',
         badge: '02 · 沉浸艺术馆与破除零复购',
         title: 'Refik Anadol《Dataland》全球首座 AI 艺术博物馆',
         metric: '2026年6月洛杉矶开馆 · 5亿+生态数据实时驱动',
-        how: '摒弃传统光影展“循环播放 20 分钟预渲染视频”的模式，以自研 Large Nature Model（自然大模型）为核心，结合生物传感与实时算力，将环境数据与观众行为转化为实时演化、永不重复的声、光、影与嗅觉多感官空间。',
-        takeaway: '直击文旅沉浸展“一次性消费、零复购”的商业死穴——把死内容升级为可随季节、天气与观众情绪实时生长的活空间，显著拉长展馆商业生命周期。',
+        how: '摒弃传统光影展“循环播放 20 分钟预渲染视频”的静态模式，以自研 Large Nature Model（自然大模型）为核心，结合生物传感与实时算力，将环境数据与观众行为转化为实时演化、永不重复的声、光、影与嗅觉多感官空间。',
+        takeaway: '直接启发万像《入卷·山海经》CAVE 全景空间与城市展馆升级：把“死视频”变为随季节、节气与观众情绪实时生长的“活美术馆”，彻底拉升游客二刷率与社交媒体自发传播。',
+        cnSearch: '小红书 / 微信视频号搜索：「Refik Anadol Dataland 洛杉矶 AI 艺术馆」即可看实景探馆视频',
         links: [
-          { label: 'Dataland 官方网站', url: 'https://dataland.art', primary: true }
+          { label: 'Dataland 官方网站（海外）', url: 'https://dataland.art', primary: true }
         ]
       },
       {
+        img: 'images/03_3dgs.jpg',
         badge: '03 · 实景古建与文博 XR 重建',
         title: '3DGS 工业管线（德国 LWL 博物馆 & FUNES 古迹库）',
         metric: '制作周期：数月 → 数周 · 压缩后仅 40–100MB',
-        how: '无人机 + XGRIDS 手持激光雷达采集 → AI 语义分割自动剔除游客与杂物 → 3D Gaussian Splatting 辐射场训练 → 通过 Volinga 插件直入 Unreal Engine（LWL 永久展项），或压缩为 .sog 格式在浏览器/头显实时漫游（FUNES 庞贝与山西小西天彩塑）。',
-        takeaway: '实景文旅与文博数字化最猛的降本核武器：跳过最耗时的手工拓扑与贴图绘制，对雕花、植被、光影空气感的还原度全面碾压传统多边形模型。下方可直接点击打开山西小西天实时 3D 模型！',
+        how: '无人机 + XGRIDS 手持激光雷达采集 → 智能语义分割自动剔除游客与杂物 → 3D Gaussian Splatting 辐射场训练 → 通过 Volinga 插件直入 Unreal Engine（LWL 永久展项），或压缩为 .sog 格式在浏览器/头显实时漫游（FUNES 庞贝与山西小西天彩塑）。',
+        takeaway: '万像深耕城市文博展馆，3DGS 可把实景古建与遗址的建模周期从数月压至数周，且对复杂雕花与真实光影的还原度全面碾压传统多边形建模。',
+        cnSearch: 'B站 / 小红书搜索：「3DGS 高斯泼溅 山西小西天」或直接点击下方 FUNES 网页端实时旋转体验',
         links: [
           { label: '实时 3D 体验：山西小西天悬塑', url: 'https://funes.world/entities/v9x3ajvo9d2nre56p4bmkcrl', primary: true },
-          { label: '实时 3D 体验：庞贝古城遗址', url: 'https://funes.world/entities/nicndrjlqh4v5zgcx4el6ls4', primary: true },
-          { label: 'Volinga × LWL 官方案例', url: 'https://volinga.ai/blog/students-create-digital-museum-experience-with-gaussian-splatting', primary: false }
+          { label: '实时 3D 体验：庞贝古城遗址', url: 'https://funes.world/entities/nicndrjlqh4v5zgcx4el6ls4', primary: false }
         ]
       },
       {
+        img: 'images/04_ace_human.jpg',
         badge: '04 · 本地端侧实时交互数字人',
         title: 'NVIDIA ACE + Unreal Engine MetaHuman',
         metric: '本地 RTX 端侧运行 · 零延迟 · 严格史实围栏',
-        how: '在展馆本地 RTX 显卡工作站部署 NVIDIA ACE 微服务（本地轻量化小语言模型 SLM + ASR/TTS + Audio2Face 实时面部表情与唇形驱动），直连 Unreal MetaHuman 超写实数字人，并通过 RAG 知识库严控历史人物史实口径。',
-        takeaway: '零云端延迟、不依赖景区弱网、无高昂持续 API 账单，支持多语种自由对话，让历史人物真正“活过来”，将静态展陈升级为深度情感交互。',
+        how: '在展馆本地 RTX 显卡工作站部署 NVIDIA ACE 微服务（本地轻量化小语言模型 SLM + 语音识别合成 + Audio2Face 实时面部表情与唇形驱动），直连 Unreal MetaHuman 超写实数字人，并通过 RAG 知识库严控历史人物史实口径。',
+        takeaway: '完美适配万像服务的博物馆与研学空间：零云端延迟、不依赖展馆弱网、无高昂持续 API 账单，让“活过来的历史人物或山海经向导”与游客自然对话。',
+        cnSearch: 'B站 / 微信视频号搜索：「NVIDIA ACE MetaHuman 实时数字人 演示」即可观看中文实测',
         links: [
           { label: 'NVIDIA ACE 官方技术主页', url: 'https://www.nvidia.com/en-us/geforce/news/nvidia-ace-autonomous-game-characters/', primary: true }
         ]
       },
       {
+        img: 'images/05_pico_space.jpg',
         badge: '05 · 轻交互空间影院与快速预演',
         title: '字节 PICO Seedance Space + PICO CLI 0.5.0',
         metric: '180° 双目等效 16K 视频 · 15分钟出交互白模',
-        how: 'Seedance Space 基于 Seedance 2.5 深度定制，直接输出双眼独立渲染、中心等效 16K 的 180° 立体 3D 视频（适配 264g 分体旗舰 PICO Space Pro）；PICO CLI 0.5.0 打通 Claude Code / Cursor / Codex，自然语言快速构建空间原型。',
-        takeaway: 'Seedance Space 精准破解 3DoF VR 影院“制作周期半年、游客 25 分钟看完绝不二刷”的供给死局，实现低成本高频换片；CLI 则用于 3–5 天快速出白模给甲方拍板。',
+        how: 'Seedance Space 基于 Seedance 2.5 深度定制，直接输出双眼独立渲染、中心等效 16K 的 180° 立体 3D 视频；PICO CLI 0.5.0 打通主流编程代理，自然语言 15–30 分钟即可构建可运行的空间交互原型。',
+        takeaway: '万像已深度使用 PICO 生态打造《临境·山海经》。这套组合既能用于新展项 3–5 天快速白模预演，也能开辟轻交互 VR 影院副线，实现低成本高频换片。',
+        cnSearch: '微信视频号 / B站 / 腾讯新闻搜索：「PICO Seedance Space 180度 3D视频」即可查看国内原生报道',
         links: [
-          { label: 'PICO 开发者官网', url: 'https://www.picoxr.com', primary: true },
-          { label: 'Seedance Space 报道', url: 'http://news.qq.com/rain/a/20261204A09NAD00', primary: false }
+          { label: '腾讯新闻国内专题报道（直开）', url: 'http://news.qq.com/rain/a/20261204A09NAD00', primary: true },
+          { label: 'PICO 官方开发者平台（直开）', url: 'https://www.picoxr.com', primary: false }
         ]
       },
       {
+        img: 'images/06_stage_live.jpg',
         badge: '06 · 实时演艺舞美与商业影像工业化',
-        title: 'UE + TouchDesigner + StreamDiffusionTD & 商业影视管线',
+        title: 'UE + TouchDesigner + StreamDiffusionTD & 商业影视',
         metric: '30+ FPS 实时舞美 · 商业片周期 -70%~90%',
-        how: '演艺舞美以 Unreal Engine + TouchDesigner + StreamDiffusionTD 为核心，用现场音频频谱与动作捕捉实时驱动异形 LED 大屏；商业文旅影像则依托私域风格参考库 + 94% 图生视频控帧 + 多语种本地化实现批量工业化交付。',
-        takeaway: '舞美不再是呆板的预渲染循环视频；商业文旅宣传片与节庆微短剧交付周期从 3–6 周压缩至数天，成本下降 60%–80%，极易形成高频复购运维收入。',
+        how: '演艺舞美以 Unreal Engine + TouchDesigner + StreamDiffusionTD 为核心，用现场音频频谱与动作捕捉实时驱动异形 LED 大屏；商业文旅影像依托私域风格参考库 + 94% 图生视频控帧 + 多语种本地化实现工业化交付。',
+        takeaway: '既可赋能万像大型文旅演艺与展馆互动大屏，更能让《山海经》等自有 IP 宣传片、微短剧与节庆物料以极低成本高频产出，持续反哺线下客流。',
+        cnSearch: 'B站 / 小红书搜索：「TouchDesigner StreamDiffusion 实时交互舞美」即可观看大量中文实拍案例',
         links: [
-          { label: 'TouchDesigner 官方社区', url: 'https://derivative.ca', primary: true },
-          { label: 'World Labs 空间智能前瞻', url: 'https://www.worldlabs.ai', primary: false }
+          { label: 'TouchDesigner 官方社区（海外）', url: 'https://derivative.ca', primary: true },
+          { label: 'World Labs 世界模型官网（海外）', url: 'https://www.worldlabs.ai', primary: false }
         ]
       }
     ];
 
     function openCase(idx) {
       const c = cases[idx];
+      document.getElementById('mImg').src = c.img;
+      document.getElementById('mImg').alt = c.title;
       document.getElementById('mBadge').textContent = c.badge;
       document.getElementById('mTitle').textContent = c.title;
       document.getElementById('mMetric').textContent = c.metric;
       document.getElementById('mHow').textContent = c.how;
       document.getElementById('mTakeaway').textContent = c.takeaway;
+      document.getElementById('mCnSearch').textContent = c.cnSearch;
 
       const linksBox = document.getElementById('mLinks');
       linksBox.innerHTML = '';
@@ -1580,7 +1533,6 @@
       if (e.key === 'Escape') closeCase();
     });
 
-    // 4 条管线切换
     function switchPipe(idx) {
       document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
       document.querySelectorAll('.tab-panel').forEach((p, i) => p.classList.toggle('active', i === idx));
