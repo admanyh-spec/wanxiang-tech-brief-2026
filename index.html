@@ -587,23 +587,57 @@
       background: var(--bg-white);
       border: 1px solid var(--border-soft);
       border-radius: var(--radius-xl);
-      max-width: 720px;
+      max-width: 880px;
       width: 100%;
-      max-height: 88vh;
+      max-height: 90vh;
       overflow-y: auto;
       box-shadow: 0 30px 70px rgba(26, 28, 34, 0.26);
       position: relative;
     }
 
-    .modal-hero-img {
+    .modal-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding: 18px 22px 0;
+      background: var(--bg-ivory);
+    }
+
+    .modal-gallery-item {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 6px 18px rgba(30, 34, 43, 0.06);
+    }
+
+    .modal-gallery-item img {
       width: 100%;
-      aspect-ratio: 16 / 9;
+      aspect-ratio: 16 / 10;
       object-fit: cover;
       display: block;
     }
 
+    .modal-gallery-cap {
+      padding: 8px 12px;
+      font-size: 0.76rem;
+      color: var(--text-body);
+      font-weight: 600;
+      background: var(--bg-white);
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .modal-swipe-hint {
+      display: none;
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--accent-rose);
+      padding: 8px 0 2px;
+      background: var(--bg-ivory);
+    }
+
     .modal-content {
-      padding: 24px 28px 28px;
+      padding: 20px 28px 28px;
     }
 
     .modal-close {
@@ -661,8 +695,22 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* 移动端深度自适应 */
-    @media (max-width: 860px) {
+    /* 华为三折叠（Mate XT）三态专属自适应：
+       1) >=1024px 三屏全展开/桌面宽屏：3列画廊 + 弹窗双图并排
+       2) 640px-1023px 双屏方屏/折叠平板态：2列黄金对称网格 + 弹窗双图并排
+       3) <640px 单屏竖握态：1列精简流 + 弹窗横滑画廊 */
+    @media (max-width: 1023px) and (min-width: 640px) {
+      main { max-width: 960px; padding: 74px 20px 72px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 24px; }
+      .hero-visual { max-height: 400px; }
+      .hero-meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3, .timeline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .matrix-wrap { grid-template-columns: 1fr; }
+      .pipe-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .modal-box { max-width: 94vw; }
+    }
+
+    @media (max-width: 639px) {
       .navbar { padding: 10px 14px; }
       .brand span:last-child { display: none; }
       .hero-grid,
@@ -676,7 +724,20 @@
       }
       .bar-track-row { grid-template-columns: 76px 1fr 86px; gap: 8px; font-size: 0.78rem; }
       section.slide { padding: 40px 0; }
-      .card, .tab-panel, .modal-content { padding: 20px; }
+      .card, .tab-panel, .modal-content { padding: 18px; }
+      .modal-gallery {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 10px;
+        padding: 16px 16px 6px;
+      }
+      .modal-gallery-item {
+        flex: 0 0 88%;
+        scroll-snap-align: center;
+      }
+      .modal-swipe-hint { display: block; }
     }
 
     /* 导出 PDF / 打印模式优化（无白边温润杂志画册版） */
@@ -1309,11 +1370,12 @@
     图文交互画册版 · 手机与电脑双端自适应 · 卡片配图为对应全球标杆之高定场景视觉示意
   </footer>
 
-  <!-- 标杆详情模态框 -->
+  <!-- 标杆详情模态框（双视角多图画廊版） -->
   <div class="modal-backdrop" id="caseModal" onclick="closeModal(event)">
     <div class="modal-box" onclick="event.stopPropagation()">
       <button class="modal-close" onclick="closeCase()">×</button>
-      <img class="modal-hero-img" id="mImg" src="" alt="" />
+      <div class="modal-gallery" id="mGallery"></div>
+      <div class="modal-swipe-hint">← 左右滑动查看双视角视觉图 →</div>
       <div class="modal-content">
         <span class="badge badge-rose" id="mBadge"></span>
         <h2 id="mTitle" style="font-size:1.45rem; margin-bottom:6px;"></h2>
@@ -1413,10 +1475,13 @@
       document.getElementById('inspDesc').textContent = d.desc;
     }
 
-    // 6 大标杆详情数据
+    // 6 大标杆详情数据（含双视角多图画廊）
     const cases = [
       {
-        img: 'images/01_sphere.jpg',
+        gallery: [
+          { src: 'images/01_sphere.jpg', cap: '视角 01 · 270° 16K 巨型球幕全景沉浸呈现' },
+          { src: 'images/01_sphere_detail.jpg', cap: '视角 02 · 1939 老电影 4:3 画幅向 16K 全景外绘原理' }
+        ],
         badge: '01 · 巨幕球幕与经典 IP 焕新',
         title: 'Las Vegas Sphere × Google DeepMind《绿野仙踪》',
         metric: '16K × 16K 巨幕 · 1.2 PB 数据 · PGA & VES 获奖',
@@ -1429,7 +1494,10 @@
         ]
       },
       {
-        img: 'images/02_dataland.jpg',
+        gallery: [
+          { src: 'images/02_dataland.jpg', cap: '视角 01 · 洛杉矶 Dataland 展厅通透流体光影空间' },
+          { src: 'images/02_dataland_detail.jpg', cap: '视角 02 · 观众与实时演化数据花海的近距离互动' }
+        ],
         badge: '02 · 沉浸艺术馆与破除零复购',
         title: 'Refik Anadol《Dataland》全球首座 AI 艺术博物馆',
         metric: '2026年6月洛杉矶开馆 · 5亿+生态数据实时驱动',
@@ -1441,7 +1509,10 @@
         ]
       },
       {
-        img: 'images/03_3dgs.jpg',
+        gallery: [
+          { src: 'images/03_3dgs.jpg', cap: '视角 01 · 古建彩塑大殿 3DGS 全景照片级实景重建' },
+          { src: 'images/03_3dgs_detail.jpg', cap: '视角 02 · 斗拱雕花从高斯辐射点云到实景木纹的过渡细节' }
+        ],
         badge: '03 · 实景古建与文博 XR 重建',
         title: '3DGS 工业管线（德国 LWL 博物馆 & FUNES 古迹库）',
         metric: '制作周期：数月 → 数周 · 压缩后仅 40–100MB',
@@ -1454,7 +1525,10 @@
         ]
       },
       {
-        img: 'images/04_ace_human.jpg',
+        gallery: [
+          { src: 'images/04_ace_human.jpg', cap: '视角 01 · 明亮展厅内观众与无边框透明数字人屏自然对话' },
+          { src: 'images/04_ace_detail.jpg', cap: '视角 02 · 本地端侧 Audio2Face 驱动的超写实微表情与眼神光' }
+        ],
         badge: '04 · 本地端侧实时交互数字人',
         title: 'NVIDIA ACE + Unreal Engine MetaHuman',
         metric: '本地 RTX 端侧运行 · 零延迟 · 严格史实围栏',
@@ -1466,7 +1540,10 @@
         ]
       },
       {
-        img: 'images/05_pico_space.jpg',
+        gallery: [
+          { src: 'images/05_pico_space.jpg', cap: '视角 01 · 轻量化旗舰头显与 180° 双目立体空间影院体验' },
+          { src: 'images/05_pico_detail.jpg', cap: '视角 02 · 3–5 天快速搭建悬浮空间白模用于甲方提案拍板' }
+        ],
         badge: '05 · 轻交互空间影院与快速预演',
         title: '字节 PICO Seedance Space + PICO CLI 0.5.0',
         metric: '180° 双目等效 16K 视频 · 15分钟出交互白模',
@@ -1479,7 +1556,10 @@
         ]
       },
       {
-        img: 'images/06_stage_live.jpg',
+        gallery: [
+          { src: 'images/06_stage_live.jpg', cap: '视角 01 · 实时流体金墨山河随舞者动作动态响应巨型 LED' },
+          { src: 'images/06_stage_detail.jpg', cap: '视角 02 · 现场实时视觉控台与多屏灯光音频同步联动' }
+        ],
         badge: '06 · 实时演艺舞美与商业影像工业化',
         title: 'UE + TouchDesigner + StreamDiffusionTD & 商业影视',
         metric: '30+ FPS 实时舞美 · 商业片周期 -70%~90%',
@@ -1495,8 +1575,16 @@
 
     function openCase(idx) {
       const c = cases[idx];
-      document.getElementById('mImg').src = c.img;
-      document.getElementById('mImg').alt = c.title;
+      const galleryEl = document.getElementById('mGallery');
+      galleryEl.innerHTML = '';
+      c.gallery.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'modal-gallery-item';
+        card.innerHTML = `<img src="${item.src}" alt="${item.cap}" /><div class="modal-gallery-cap">${item.cap}</div>`;
+        galleryEl.appendChild(card);
+      });
+      galleryEl.scrollLeft = 0;
+
       document.getElementById('mBadge').textContent = c.badge;
       document.getElementById('mTitle').textContent = c.title;
       document.getElementById('mMetric').textContent = c.metric;
