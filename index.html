@@ -437,9 +437,30 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.8rem;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
       color: var(--accent-jade);
       font-weight: 600;
+    }
+
+    .quick-demo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-jade-soft);
+      color: var(--accent-jade);
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1px solid rgba(44, 122, 114, 0.25);
+      transition: all 0.2s ease;
+    }
+    .quick-demo-link:hover {
+      background: var(--accent-jade);
+      color: #FFFFFF;
     }
 
     /* 提效柱状图 */
@@ -843,7 +864,7 @@
         <div class="card">
           <span class="badge badge-rose">02 · 全球范式已变</span>
           <h3>从“重人力预制”迈向“新一代内容基建”</h3>
-          <p>Sphere、DeepMind、Refik Anadol 及欧洲顶级文博机构已验证商业闭环：前沿技术不仅把制作周期从数月缩至数周，更从根本上打破了沉浸体验“游客看一次绝不二刷”的复购死局。</p>
+          <p>拉斯维加斯大球幕（Sphere）、谷歌深度思维（DeepMind）、洛杉矶 AI 艺术馆（Dataland）、英伟达（NVIDIA）及欧洲文博机构已验证商业闭环：前沿技术把周期从数月缩至数周，更破解了“看一次绝不二刷”的复购死局。</p>
         </div>
         <div class="card">
           <span class="badge badge-jade">03 · 万像的窗口期</span>
@@ -890,29 +911,29 @@
             <g class="matrix-node" onclick="inspectNode('3dgs')">
               <circle cx="178" cy="76" r="15" fill="rgba(44,122,114,0.16)" stroke="#2C7A72" stroke-width="2" />
               <circle cx="178" cy="76" r="5.5" fill="#2C7A72" />
-              <text x="178" y="104" fill="#1F5E58" font-size="11" font-weight="700" text-anchor="middle">3DGS 实景古建重建</text>
+              <text x="178" y="104" fill="#1F5E58" font-size="11" font-weight="700" text-anchor="middle">高斯泼溅实景重建 (3DGS)</text>
             </g>
             <g class="matrix-node" onclick="inspectNode('ace')">
               <circle cx="220" cy="126" r="13" fill="rgba(44,122,114,0.14)" stroke="#2C7A72" stroke-width="2" />
               <circle cx="220" cy="126" r="5" fill="#2C7A72" />
-              <text x="220" y="152" fill="#1F5E58" font-size="11" text-anchor="middle">NVIDIA ACE 端侧数字人</text>
+              <text x="220" y="152" fill="#1F5E58" font-size="11" text-anchor="middle">英伟达本地数字人 (ACE)</text>
             </g>
 
             <!-- 全球头部 -->
             <g class="matrix-node" onclick="inspectNode('sphere')">
               <circle cx="468" cy="64" r="17" fill="rgba(197,112,84,0.18)" stroke="#C57054" stroke-width="2.2" />
               <circle cx="468" cy="64" r="6" fill="#C57054" />
-              <text x="468" y="94" fill="#9E5239" font-size="11.5" font-weight="700" text-anchor="middle">Sphere × DeepMind 16K</text>
+              <text x="468" y="94" fill="#9E5239" font-size="11" font-weight="700" text-anchor="middle">拉斯维加斯大球幕 (Sphere)</text>
             </g>
             <g class="matrix-node" onclick="inspectNode('dataland')">
               <circle cx="400" cy="108" r="15" fill="rgba(197,112,84,0.15)" stroke="#C57054" stroke-width="2" />
               <circle cx="400" cy="108" r="5.5" fill="#C57054" />
-              <text x="400" y="135" fill="#9E5239" font-size="11" font-weight="700" text-anchor="middle">Dataland AI 艺术馆</text>
+              <text x="400" y="135" fill="#9E5239" font-size="11" font-weight="700" text-anchor="middle">洛杉矶 AI 艺术馆 (Dataland)</text>
             </g>
             <g class="matrix-node" onclick="inspectNode('pico')">
               <circle cx="332" cy="148" r="11" fill="rgba(197,112,84,0.14)" stroke="#C57054" stroke-width="1.8" />
               <circle cx="332" cy="148" r="4.2" fill="#C57054" />
-              <text x="332" y="172" fill="#9E5239" font-size="10.5" text-anchor="middle">Seedance 180° 空间视频</text>
+              <text x="332" y="172" fill="#9E5239" font-size="10.5" text-anchor="middle">字节 180° 空间视频</text>
             </g>
           </svg>
         </div>
@@ -920,9 +941,9 @@
         <div class="matrix-inspector" id="matrixInspector">
           <div>
             <span class="badge badge-rose" id="inspBadge">全球天花板标杆</span>
-            <h3 id="inspTitle" style="font-size:1.25rem; margin-bottom:10px;">Sphere × DeepMind《绿野仙踪》</h3>
+            <h3 id="inspTitle" style="font-size:1.25rem; margin-bottom:10px;">拉斯维加斯大球幕 × 谷歌《绿野仙踪》（Sphere × DeepMind）</h3>
             <p id="inspDesc" style="color:var(--text-body); font-size:0.92rem; line-height:1.75;">
-              处理 1.2 PB 数据，把 1939 年 4:3 老电影通过 16K 超分 + 270° 画面外绘 + 角色表演补全搬上全球最大 LED 球幕，斩获 PGA 创新奖与 VES 最佳特殊场馆视效奖。这是真正登上顶级商业大屏的生产力革命。
+              处理 1.2 PB 数据，把 1939 年 4:3 老电影通过 16K 超分 + 270° 画面外绘（Outpainting）+ 角色表演补全搬上全球最大 LED 球幕，斩获美国制片人工会创新奖与视效协会大奖。这是真正登上顶级商业大屏的生产力革命。
             </p>
           </div>
           <div style="margin-top:20px; padding-top:14px; border-top:1px solid var(--border-soft); font-size:0.8rem; color:var(--text-muted);">
@@ -941,76 +962,91 @@
       <div class="grid-3">
         <div class="card case-card" onclick="openCase(0)">
           <div class="case-thumb">
-            <img src="images/01_sphere.jpg" alt="Las Vegas Sphere 16K 球幕视觉示意" />
+            <img src="images/01_sphere.jpg" alt="拉斯维加斯大球幕 16K 视觉示意" />
             <span class="case-thumb-tag">01 · 巨幕球幕与经典 IP 焕新</span>
           </div>
           <div class="case-body">
             <div>
-              <h3>Las Vegas Sphere × DeepMind</h3>
-              <div class="case-metric">16K × 16K / 1.2 PB</div>
-              <p>把 1939 年 4:3 老电影重构为 270° 沉浸巨幕，老 IP 与城市档案焕新的终极范本。</p>
+              <h3>拉斯维加斯大球幕 × 谷歌《绿野仙踪》<span style="font-size:0.78em; color:var(--text-muted); font-weight:500;">（Las Vegas Sphere × DeepMind）</span></h3>
+              <div class="case-metric">16K 巨幕 / 1.2 PB 数据</div>
+              <p>把 1939 年 4:3 老电影无痕扩景重构为 270° 沉浸巨幕，老 IP 与城市档案焕新的终极范本。</p>
             </div>
-            <div class="case-footer"><span>展开管线拆解与视频索引</span><span>→</span></div>
+            <div class="case-footer">
+              <span>双图详情 →</span>
+              <a class="quick-demo-link" href="https://behindthecurtain.withgoogle.com/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">直达项目展示 ↗</a>
+            </div>
           </div>
         </div>
 
         <div class="card case-card" onclick="openCase(1)">
           <div class="case-thumb">
-            <img src="images/02_dataland.jpg" alt="Refik Anadol Dataland 艺术博物馆视觉示意" />
+            <img src="images/02_dataland.jpg" alt="洛杉矶全球首座 AI 艺术博物馆视觉示意" />
             <span class="case-thumb-tag">02 · 沉浸艺术馆与破除零复购</span>
           </div>
           <div class="case-body">
             <div>
-              <h3>Refik Anadol《Dataland》</h3>
+              <h3>洛杉矶全球首座 AI 艺术馆<span style="font-size:0.78em; color:var(--text-muted); font-weight:500;">（Refik Anadol · Dataland）</span></h3>
               <div class="case-metric">5亿+生态数据实时演化</div>
               <p>2026 年洛杉矶开馆，把“循环死视频”升级为随环境与观众实时生长的活空间。</p>
             </div>
-            <div class="case-footer"><span>展开对万像 CAVE 的启示</span><span>→</span></div>
+            <div class="case-footer">
+              <span>双图详情 →</span>
+              <a class="quick-demo-link" href="https://dataland.art" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">直达展馆官网 ↗</a>
+            </div>
           </div>
         </div>
 
         <div class="card case-card" onclick="openCase(2)">
           <div class="case-thumb">
-            <img src="images/03_3dgs.jpg" alt="3DGS 古建彩塑实景重建视觉示意" />
+            <img src="images/03_3dgs.jpg" alt="高斯泼溅古建彩塑实景重建视觉示意" />
             <span class="case-thumb-tag">03 · 实景古建与文博 XR 重建</span>
           </div>
           <div class="case-body">
             <div>
-              <h3>3DGS 工业管线（LWL & FUNES）</h3>
-              <div class="case-metric">数月 → 数周 / 40MB</div>
+              <h3>高斯泼溅实景重建管线<span style="font-size:0.78em; color:var(--text-muted); font-weight:500;">（3DGS · 德国 LWL 博物馆 &amp; FUNES）</span></h3>
+              <div class="case-metric">数月 → 数周 / 仅 40MB</div>
               <p>照片级还原德国露天博物馆、庞贝与山西小西天悬塑，实景文博降本最猛核武器。</p>
             </div>
-            <div class="case-footer"><span>展开详解与实时 3D 体验</span><span>→</span></div>
+            <div class="case-footer">
+              <span>双图详情 →</span>
+              <a class="quick-demo-link" href="https://funes.world/entities/v9x3ajvo9d2nre56p4bmkcrl" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">点开小西天 3D 实景 ↗</a>
+            </div>
           </div>
         </div>
 
         <div class="card case-card" onclick="openCase(3)">
           <div class="case-thumb">
-            <img src="images/04_ace_human.jpg" alt="NVIDIA ACE 本地交互数字人视觉示意" />
+            <img src="images/04_ace_human.jpg" alt="英伟达本地实时交互数字人视觉示意" />
             <span class="case-thumb-tag">04 · 本地端侧实时交互数字人</span>
           </div>
           <div class="case-body">
             <div>
-              <h3>NVIDIA ACE + UE MetaHuman</h3>
+              <h3>英伟达本地实时数字人<span style="font-size:0.78em; color:var(--text-muted); font-weight:500;">（NVIDIA ACE + 虚幻引擎 MetaHuman）</span></h3>
               <div class="case-metric">零云端延迟 / 严格史实</div>
-              <p>展馆本地 RTX 显卡驱动超写实历史人物自由对话与微表情，吊打云端语音套壳盒。</p>
+              <p>展馆本地显卡直接驱动超写实历史人物自由对话与微表情，吊打云端语音套壳盒。</p>
             </div>
-            <div class="case-footer"><span>展开端侧架构与展馆应用</span><span>→</span></div>
+            <div class="case-footer">
+              <span>双图详情 →</span>
+              <a class="quick-demo-link" href="https://www.nvidia.com/en-us/geforce/news/nvidia-ace-autonomous-game-characters/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">直达官方演示 ↗</a>
+            </div>
           </div>
         </div>
 
         <div class="card case-card" onclick="openCase(4)">
           <div class="case-thumb">
-            <img src="images/05_pico_space.jpg" alt="180度立体空间影院视觉示意" />
+            <img src="images/05_pico_space.jpg" alt="字节180度立体空间影院视觉示意" />
             <span class="case-thumb-tag">05 · 空间影院与快速预演</span>
           </div>
           <div class="case-body">
             <div>
-              <h3>PICO Seedance Space + CLI</h3>
-              <div class="case-metric">180° 立体 16K / 15分钟原型</div>
-              <p>直出双目立体空间视频，破解 VR 影院换片慢死局；自然语言快速出空间白模拍板。</p>
+              <h3>字节 180° 立体空间视频与快速预演<span style="font-size:0.78em; color:var(--text-muted); font-weight:500;">（PICO Seedance Space + CLI）</span></h3>
+              <div class="case-metric">180° 立体 16K / 15分钟白模</div>
+              <p>直出双目立体空间视频，破解坐姿 VR 影院换片慢死局；自然语言快速出空间白模拍板。</p>
             </div>
-            <div class="case-footer"><span>展开适用边界与实测详情</span><span>→</span></div>
+            <div class="case-footer">
+              <span>双图详情 →</span>
+              <a class="quick-demo-link" href="http://news.qq.com/rain/a/20261204A09NAD00" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">直达国内实测报道 ↗</a>
+            </div>
           </div>
         </div>
 
@@ -1021,11 +1057,14 @@
           </div>
           <div class="case-body">
             <div>
-              <h3>UE + TouchDesigner + 商业影视</h3>
+              <h3>虚幻引擎 + TD 实时舞美与商业影视<span style="font-size:0.78em; color:var(--text-muted); font-weight:500;">（UE + TouchDesigner + StreamDiffusionTD）</span></h3>
               <div class="case-metric">周期 -70%~90% / 成本 -60%+</div>
-              <p>音频与动捕 30+ FPS 实时驱动异形 LED 大屏；参考图控帧工业化量产文旅宣传片。</p>
+              <p>音频与动捕每秒 30 帧实时驱动异形 LED 大屏；参考图控帧工业化量产文旅宣传片。</p>
             </div>
-            <div class="case-footer"><span>展开舞美与商业片基准</span><span>→</span></div>
+            <div class="case-footer">
+              <span>双图详情 →</span>
+              <a class="quick-demo-link" href="https://derivative.ca" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">直达官方案例库 ↗</a>
+            </div>
           </div>
         </div>
       </div>
@@ -1116,13 +1155,13 @@
 
       <div class="grid-3">
         <div class="card">
-          <span class="badge badge-coral">隐性税 01 · 3D 清洗税</span>
+          <span class="badge badge-coral">隐性税 01 · 3D 清洗税（Cleaning Tax）</span>
           <h3>30 秒出模，3 小时返工</h3>
-          <p>Meshy / Tripo / Rodin 生成的模型普遍存在“面条布线”、碎块多、死光烘焙在贴图里，美术在 Blender 中减面重拓扑需 <strong>1–3 小时/件</strong>。</p>
+          <p>主流 AI 3D 工具（Meshy / Tripo / Rodin）生成的模型普遍存在“面条布线”、碎块多、死光烘焙在贴图里，美术修模减面需 <strong>1–3 小时/件</strong>。</p>
           <p style="margin-top:10px; color:var(--text-ink); font-weight:600;">→ 红线：只做白模与远景道具，近景主角与文物必用扫描或精修。</p>
         </div>
         <div class="card">
-          <span class="badge badge-coral">隐性税 02 · 影像修改税</span>
+          <span class="badge badge-coral">隐性税 02 · 影像修改税（Revision Tax）</span>
           <h3>抽卡失控与“廉价塑料感”</h3>
           <p>视频初稿极快，但消除闪烁、结构畸变、保持角色连贯性仍需严格控制。专业级商业产出中，<strong>94% 采用参考图控帧</strong>而非盲目文生视频。</p>
           <p style="margin-top:10px; color:var(--text-ink); font-weight:600;">→ 红线：资深导演把控审美、分镜与调色，决定作品高级感。</p>
@@ -1130,7 +1169,7 @@
         <div class="card">
           <span class="badge badge-coral">隐性税 03 · 帧率与防撞死线</span>
           <h3>重交互绝不可托管给代理</h3>
-          <p>VR 一体机必须死守 <strong>72–90 FPS</strong>，否则游客必眩晕；大空间多人防撞、5G 推流与多感官同步，必须由资深主程把关。</p>
+          <p>VR 一体机必须死守 <strong>72–90 帧（FPS）</strong>，否则游客必眩晕；大空间多人防撞、5G 推流与多感官同步，必须由资深主程把关。</p>
           <p style="margin-top:10px; color:var(--text-ink); font-weight:600;">→ 红线：引擎主程死守底层架构、合批优化与现场联调。</p>
         </div>
       </div>
@@ -1158,8 +1197,8 @@
           <div class="timeline-year">2027 · 代际拐点期</div>
           <p style="font-size:0.86rem; color:var(--accent-rose); font-weight:600;">交互式世界模型逼近商用临界点</p>
           <ul class="timeline-list">
-            <li><strong>World Labs Atlas</strong>：数张照片直出可导出网格的 3D 空间</li>
-            <li><strong>Google Genie 3 / 4</strong>：实时生成带物理规律的可行走交互世界</li>
+            <li><strong>李飞飞团队空间世界模型（World Labs Atlas）</strong>：数张照片直出可导出网格的 3D 空间 <a href="https://www.worldlabs.ai" target="_blank" rel="noopener noreferrer" style="color:var(--accent-jade); font-weight:600;">查看官网 ↗</a></li>
+            <li><strong>谷歌实时交互世界模型（Google Genie 3 / 4）</strong>：实时生成带物理规律的可行走交互世界 <a href="https://deepmind.google" target="_blank" rel="noopener noreferrer" style="color:var(--accent-jade); font-weight:600;">查看官网 ↗</a></li>
             <li>原生洁净四边面与自动绑定大幅降低“清洗税”</li>
           </ul>
         </div>
@@ -1190,12 +1229,12 @@
       </div>
 
       <div class="tab-panel active" id="pipe-0">
-        <h3>管线 1：城市展馆 / 文博古建 3DGS 实景重建</h3>
+        <h3>管线 1：城市展馆 / 文博古建高斯泼溅实景重建（3DGS）</h3>
         <p style="color:var(--text-body); margin-top:6px;">契合万像基因：赋能青啤/奥帆/规划馆级别的城市展馆升级与非开放古建、研学遗址数字化。</p>
         <div class="pipe-grid">
           <div class="pipe-box">
             <div class="pipe-box-label" style="color:var(--accent-rose)">核心技术组合</div>
-            <p style="font-size:0.9rem;">无人机 + 手持 SLAM（XGRIDS）采集 → 智能语义去行人/去噪 → <strong>3DGS 训练与 .sog 压缩</strong> → Unreal（Volinga）/ Unity 叠加交互与本地 NVIDIA ACE 历史数字人。</p>
+            <p style="font-size:0.9rem;">无人机 + 手持激光雷达扫描（SLAM / XGRIDS）采集 → 智能去行人/去噪 → <strong>高斯泼溅（3DGS）训练与轻量化压缩（.sog）</strong> → 虚幻引擎（Unreal / Volinga）叠加交互与英伟达本地数字人（NVIDIA ACE）。</p>
           </div>
           <div class="pipe-box">
             <div class="pipe-box-label" style="color:var(--accent-jade)">商业与效率价值</div>
@@ -1203,18 +1242,18 @@
           </div>
           <div class="pipe-box" style="grid-column: 1 / -1;">
             <div class="pipe-box-label" style="color:var(--accent-coral)">万像品质红线</div>
-            <p style="font-size:0.9rem;">文保级 1:1 测绘数据与公众展示级 3DGS 分开留底；数字人史实口径采用本地 RAG 强围栏，确保零失误。</p>
+            <p style="font-size:0.9rem;">文保级 1:1 测绘数据与公众展示级 3DGS 分开留底；数字人史实口径采用本地知识库围栏（RAG），确保零失误。</p>
           </div>
         </div>
       </div>
 
       <div class="tab-panel" id="pipe-1">
-        <h3>管线 2：《入卷》CAVE 活空间升级与 180° 空间影院</h3>
+        <h3>管线 2：《入卷》全景空间（CAVE）活空间升级与 180° 空间影院</h3>
         <p style="color:var(--text-body); margin-top:6px;">契合万像基因：把现有 CAVE 全景空间、地标大屏与沉浸演艺，升级为“常换常新、游客愿意二刷”的艺术场域。</p>
         <div class="pipe-grid">
           <div class="pipe-box">
             <div class="pipe-box-label" style="color:var(--accent-rose)">核心技术组合</div>
-            <p style="font-size:0.9rem;">对标 Dataland 与实时舞美：采用 <strong>Unreal + TouchDesigner + StreamDiffusionTD</strong> 打造实时演化 CAVE 空间；同步布局 <strong>180° 立体 3D 视频（Seedance Space）</strong> 支撑轻交互 VR 影院换片。</p>
+            <p style="font-size:0.9rem;">对标洛杉矶 AI 艺术馆（Dataland）与实时舞美：采用 <strong>虚幻引擎（UE）+ TD（TouchDesigner）+ 实时光影生成插件（StreamDiffusionTD）</strong> 打造实时演化空间；同步布局 <strong>字节 180° 立体视频（Seedance Space）</strong> 支撑坐姿 VR 影院换片。</p>
           </div>
           <div class="pipe-box">
             <div class="pipe-box-label" style="color:var(--accent-jade)">商业与效率价值</div>
@@ -1228,12 +1267,12 @@
       </div>
 
       <div class="tab-panel" id="pipe-2">
-        <h3>管线 3：《临境》系列 XR 全感大空间研发提速</h3>
+        <h3>管线 3：《临境》系列自由行走大空间（6DoF LBE）研发提速</h3>
         <p style="color:var(--text-body); margin-top:6px;">契合万像基因：在《临境·山海经》之后，让第二展、第三展的立项预演与多城复制速度翻倍。</p>
         <div class="pipe-grid">
           <div class="pipe-box">
             <div class="pipe-box-label" style="color:var(--accent-rose)">核心技术组合</div>
-            <p style="font-size:0.9rem;"><strong>预演</strong>：WebXR / PICO CLI + World Labs Atlas（3–5 天出可试玩灰盒）；<strong>生产</strong>：Meshy/Tripo（中远景道具）+ Unity CLI/MCP 辅编；<strong>交互</strong>：本地端侧 NPC 语音互动。</p>
+            <p style="font-size:0.9rem;"><strong>预演</strong>：网页空间原型（WebXR）+ 皮克快速开发工具（PICO CLI）+ 世界模型（World Labs Atlas），3–5 天出可试玩白模；<strong>生产</strong>：AI 3D 远景道具（Meshy/Tripo）+ 引擎代理辅编（Unity CLI/MCP）；<strong>交互</strong>：本地端侧交互数字人。</p>
           </div>
           <div class="pipe-box">
             <div class="pipe-box-label" style="color:var(--accent-jade)">商业与效率价值</div>
@@ -1241,7 +1280,7 @@
           </div>
           <div class="pipe-box" style="grid-column: 1 / -1;">
             <div class="pipe-box-label" style="color:var(--accent-coral)">万像品质红线</div>
-            <p style="font-size:0.9rem;">核心神兽/主角建模与绑定由万像 CG 团队精修；主程死守 <strong>72–90 FPS 帧率</strong>、5G 推流稳定性与风雨热浪全感装置的毫秒级同步。</p>
+            <p style="font-size:0.9rem;">核心神兽/主角建模与绑定由万像 CG 团队精修；主程死守 <strong>72–90 帧（FPS）</strong>、5G 推流稳定性与风雨热浪全感装置的毫秒级同步。</p>
           </div>
         </div>
       </div>
@@ -1252,7 +1291,7 @@
         <div class="pipe-grid">
           <div class="pipe-box">
             <div class="pipe-box-label" style="color:var(--accent-rose)">核心技术组合</div>
-            <p style="font-size:0.9rem;">沉淀万像专属“东方美学视觉风格参考库” → 锁帧生图 → <strong>图生视频（Veo / Seedance / Kling 等）</strong> → 空间配乐与多语种出海本地化。</p>
+            <p style="font-size:0.9rem;">沉淀万像专属“东方美学视觉风格参考库” → 锁帧生图 → <strong>图生视频（谷歌 Veo / 字节 Seedance / 可灵 Kling 等）</strong> → 空间配乐与多语种出海本地化。</p>
           </div>
           <div class="pipe-box">
             <div class="pipe-box-label" style="color:var(--accent-jade)">商业与效率价值</div>
@@ -1260,7 +1299,7 @@
           </div>
           <div class="pipe-box" style="grid-column: 1 / -1;">
             <div class="pipe-box-label" style="color:var(--accent-coral)">万像品质红线</div>
-            <p style="font-size:0.9rem;">文化典故与服化道严格人工终审；核心商业资产保留创作留痕与 C2PA 版权溯源，确保电影级调色质感。</p>
+            <p style="font-size:0.9rem;">文化典故与服化道严格人工终审；核心商业资产保留创作留痕与版权溯源凭证（C2PA），确保电影级调色质感。</p>
           </div>
         </div>
       </div>
@@ -1420,43 +1459,43 @@
       });
     });
 
-    // 四象限节点检视数据
+    // 四象限节点检视数据（中文为主，英文原称放括号）
     const nodeInfo = {
       sphere: {
         badge: '全球天花板标杆',
         badgeClass: 'badge-rose',
-        title: 'Las Vegas Sphere × DeepMind《绿野仙踪》',
-        desc: '处理 1.2 PB 数据，把 1939 年 4:3 老电影通过 16K 超分 + 270° 画面外绘 + 角色表演补全搬上全球最大 LED 球幕，斩获 PGA 创新奖与 VES 最佳特殊场馆视效奖。这是真正登上顶级商业大屏的生产力革命。'
+        title: '拉斯维加斯大球幕 × 谷歌《绿野仙踪》（Sphere × DeepMind）',
+        desc: '处理 1.2 PB 数据，把 1939 年 4:3 老电影通过 16K 超分 + 270° 画面外绘（Outpainting）+ 角色表演补全搬上全球最大 LED 球幕，斩获美国制片人工会创新奖与视效协会大奖。这是真正登上顶级商业大屏的生产力革命。'
       },
       dataland: {
         badge: '全球天花板标杆',
         badgeClass: 'badge-rose',
-        title: 'Refik Anadol《Dataland》AI 艺术博物馆',
+        title: '洛杉矶全球首座 AI 艺术馆（Refik Anadol · Dataland）',
         desc: '2026 年 6 月洛杉矶开馆。用 5 亿+自然生态数据训练专属模型，结合生物传感与实时算力生成永不重复的声光电嗅觉空间，从根本上破解文旅沉浸展“游客看一次绝不二刷”的死局。'
       },
       '3dgs': {
         badge: '工业级降本利器',
         badgeClass: 'badge-jade',
-        title: '3D Gaussian Splatting（3DGS）实景重建',
-        desc: '德国 LWL 露天博物馆与 FUNES 古迹库（庞贝、山西小西天）已跑通：无人机+手持激光雷达采集 → 智能去人去噪 → 3DGS 直入 Unreal/Web。将传统数月建模缩至数周，照片级还原复杂雕花与光影。'
+        title: '高斯泼溅实景重建（3DGS · 3D Gaussian Splatting）',
+        desc: '德国 LWL 露天博物馆与 FUNES 古迹库（庞贝、山西小西天）已跑通：无人机+手持激光雷达采集 → 智能去人去噪 → 高斯泼溅直入虚幻引擎/网页。将传统数月建模缩至数周，照片级还原复杂雕花与光影。'
       },
       ace: {
         badge: '工业级交互利器',
         badgeClass: 'badge-jade',
-        title: 'NVIDIA ACE + Unreal Engine MetaHuman',
-        desc: '在展馆本地 RTX 工作站部署轻量小模型与 Audio2Face，实时驱动超写实历史人物唇形与微表情。零云端延迟、不依赖景区弱网、严格 RAG 史实围栏，彻底吊打云端语音套壳盒。'
+        title: '英伟达本地实时数字人（NVIDIA ACE + 虚幻引擎 MetaHuman）',
+        desc: '在展馆本地显卡工作站部署轻量小模型与语音直驱微表情（Audio2Face），实时驱动超写实历史人物唇形与眼神。零云端延迟、不依赖景区弱网、严格本地知识库围栏（RAG），彻底吊打云端语音套壳盒。'
       },
       pico: {
         badge: '空间影院新物种',
         badgeClass: 'badge-rose',
-        title: 'PICO Seedance Space + PICO CLI 0.5.0',
-        desc: '直接生成双眼独立渲染、等效中心 16K 的 180° 立体 3D 沉浸视频，大幅压缩坐姿 VR 影院换片成本；配合 CLI 实现 15–30 分钟快速出空间交互原型（仅作预演，不替代正式引擎交付）。'
+        title: '字节 180° 立体空间视频与快速预演（PICO Seedance Space + CLI）',
+        desc: '直接生成双眼独立渲染、等效中心 16K 的 180° 立体 3D 沉浸视频，大幅压缩坐姿 VR 影院换片成本；配合快速开发工具（CLI）实现 15–30 分钟快速出空间交互白模（仅作预演，不替代正式引擎交付）。'
       },
       pr: {
         badge: '避坑警示 · 概念重灾区',
         badgeClass: 'badge-coral',
-        title: '国内多数“点云AR / 文旅大模型”PR 案例',
-        desc: '常见话术如“1+3+N架构”“数字生命”。剥开包装，底层多为传统 VPS 视觉定位 + 预制固定 AR 动画 + 外部大模型语音套壳，户外强光与弱网下体验折损明显，与“内容生产力革命”无关。'
+        title: '国内多数“点云AR / 文旅大模型”宣传案例',
+        desc: '常见话术如“1+3+N架构”“数字生命”。剥开包装，底层多为传统视觉定位（VPS）+ 预制固定 AR 动画 + 外部大模型语音套壳，户外强光与弱网下体验折损明显，与“内容生产力革命”无关。'
       },
       scan: {
         badge: '避坑警示 · 概念混淆',
@@ -1475,68 +1514,69 @@
       document.getElementById('inspDesc').textContent = d.desc;
     }
 
-    // 6 大标杆详情数据（含双视角多图画廊）
+    // 6 大标杆详情数据（中文为主 + 英文原称后缀 + 直达展示链接）
     const cases = [
       {
         gallery: [
           { src: 'images/01_sphere.jpg', cap: '视角 01 · 270° 16K 巨型球幕全景沉浸呈现' },
-          { src: 'images/01_sphere_detail.jpg', cap: '视角 02 · 1939 老电影 4:3 画幅向 16K 全景外绘原理' }
+          { src: 'images/01_sphere_detail.jpg', cap: '视角 02 · 1939 老电影 4:3 画幅向 16K 全景外绘（Outpainting）原理' }
         ],
         badge: '01 · 巨幕球幕与经典 IP 焕新',
-        title: 'Las Vegas Sphere × Google DeepMind《绿野仙踪》',
-        metric: '16K × 16K 巨幕 · 1.2 PB 数据 · PGA & VES 获奖',
-        how: '处理超过 1.2 PB 历史胶片与片场资料，微调 Gemini + Imagen + Veo，执行 16K 电影级超分、270° 画面外绘（Outpainting）与角色表演补全，并与顶级视效团队协同精修；完整保留原版演员人声，交响乐针对球幕 16.7 万扬声器重新实录。',
+        title: '拉斯维加斯大球幕 × 谷歌《绿野仙踪》（Las Vegas Sphere × Google DeepMind）',
+        metric: '16K 巨幕 · 1.2 PB 数据 · 美国制片人工会创新奖 & 视效协会大奖',
+        how: '处理超过 1.2 PB 历史胶片与片场资料，微调谷歌多模态与视频生成模型（Gemini + Imagen + Veo），执行 16K 电影级超分、270° 画面外绘（Outpainting）与角色表演补全，并与顶级视效团队协同精修；完整保留原版演员人声，交响乐针对球幕 16.7 万扬声器重新实录。',
         takeaway: '证明前沿生成技术已具备登上全球最严苛 16K 商业巨幕的画质。万像承接城市展馆、球幕或大型文旅地标项目时，可将老影像、非遗画作与城市历史档案低成本重构为顶级巨幕奇观。',
         cnSearch: '微信视频号 / B站 / 小红书搜索：「拉斯维加斯 Sphere 绿野仙踪 16K」即可直接观看海量现场震撼实拍',
         links: [
-          { label: 'Google 幕后交互专题（海外）', url: 'https://behindthecurtain.withgoogle.com/', primary: true },
-          { label: 'Sphere 官方演出页（海外）', url: 'https://www.thesphere.com/shows/wizard-of-oz-experience', primary: false }
+          { label: '谷歌官方幕后交互专题（海外）', url: 'https://behindthecurtain.withgoogle.com/', primary: true },
+          { label: '大球幕官方演出页（海外）', url: 'https://www.thesphere.com/shows/wizard-of-oz-experience', primary: false }
         ]
       },
       {
         gallery: [
-          { src: 'images/02_dataland.jpg', cap: '视角 01 · 洛杉矶 Dataland 展厅通透流体光影空间' },
+          { src: 'images/02_dataland.jpg', cap: '视角 01 · 洛杉矶 AI 艺术馆通透流体光影空间' },
           { src: 'images/02_dataland_detail.jpg', cap: '视角 02 · 观众与实时演化数据花海的近距离互动' }
         ],
         badge: '02 · 沉浸艺术馆与破除零复购',
-        title: 'Refik Anadol《Dataland》全球首座 AI 艺术博物馆',
+        title: '洛杉矶全球首座 AI 艺术馆（Refik Anadol · Dataland）',
         metric: '2026年6月洛杉矶开馆 · 5亿+生态数据实时驱动',
-        how: '摒弃传统光影展“循环播放 20 分钟预渲染视频”的静态模式，以自研 Large Nature Model（自然大模型）为核心，结合生物传感与实时算力，将环境数据与观众行为转化为实时演化、永不重复的声、光、影与嗅觉多感官空间。',
-        takeaway: '直接启发万像《入卷·山海经》CAVE 全景空间与城市展馆升级：把“死视频”变为随季节、节气与观众情绪实时生长的“活美术馆”，彻底拉升游客二刷率与社交媒体自发传播。',
+        how: '摒弃传统光影展“循环播放 20 分钟预渲染视频”的静态模式，以自研自然大模型（Large Nature Model）为核心，结合生物传感与实时算力，将环境数据与观众行为转化为实时演化、永不重复的声、光、影与嗅觉多感官空间。',
+        takeaway: '直接启发万像《入卷·山海经》全景空间（CAVE）与城市展馆升级：把“死视频”变为随季节、节气与观众情绪实时生长的“活美术馆”，彻底拉升游客二刷率与社交媒体自发传播。',
         cnSearch: '小红书 / 微信视频号搜索：「Refik Anadol Dataland 洛杉矶 AI 艺术馆」即可看实景探馆视频',
         links: [
-          { label: 'Dataland 官方网站（海外）', url: 'https://dataland.art', primary: true }
+          { label: '洛杉矶 AI 艺术馆官网（Dataland）', url: 'https://dataland.art', primary: true }
         ]
       },
       {
         gallery: [
-          { src: 'images/03_3dgs.jpg', cap: '视角 01 · 古建彩塑大殿 3DGS 全景照片级实景重建' },
+          { src: 'images/03_3dgs.jpg', cap: '视角 01 · 古建彩塑大殿高斯泼溅（3DGS）全景照片级实景重建' },
           { src: 'images/03_3dgs_detail.jpg', cap: '视角 02 · 斗拱雕花从高斯辐射点云到实景木纹的过渡细节' }
         ],
         badge: '03 · 实景古建与文博 XR 重建',
-        title: '3DGS 工业管线（德国 LWL 博物馆 & FUNES 古迹库）',
+        title: '高斯泼溅实景重建管线（3DGS · 德国 LWL 博物馆 & FUNES 古迹库）',
         metric: '制作周期：数月 → 数周 · 压缩后仅 40–100MB',
-        how: '无人机 + XGRIDS 手持激光雷达采集 → 智能语义分割自动剔除游客与杂物 → 3D Gaussian Splatting 辐射场训练 → 通过 Volinga 插件直入 Unreal Engine（LWL 永久展项），或压缩为 .sog 格式在浏览器/头显实时漫游（FUNES 庞贝与山西小西天彩塑）。',
-        takeaway: '万像深耕城市文博展馆，3DGS 可把实景古建与遗址的建模周期从数月压至数周，且对复杂雕花与真实光影的还原度全面碾压传统多边形建模。',
-        cnSearch: 'B站 / 小红书搜索：「3DGS 高斯泼溅 山西小西天」或直接点击下方 FUNES 网页端实时旋转体验',
+        how: '无人机 + 手持激光雷达（XGRIDS）采集 → 智能语义分割自动剔除游客与杂物 → 高斯泼溅（3D Gaussian Splatting）辐射场训练 → 通过插件（Volinga）直入虚幻引擎（LWL 永久展项），或压缩为轻量化格式（.sog）在浏览器/头显实时漫游（FUNES 庞贝与山西小西天彩塑）。',
+        takeaway: '万像深耕城市文博展馆，高斯泼溅可把实景古建与遗址的建模周期从数月压至数周，且对复杂雕花与真实光影的还原度全面碾压传统多边形建模。',
+        cnSearch: 'B站 / 小红书搜索：「3DGS 高斯泼溅 山西小西天」或直接点击下方按钮现场旋转体验',
         links: [
-          { label: '实时 3D 体验：山西小西天悬塑', url: 'https://funes.world/entities/v9x3ajvo9d2nre56p4bmkcrl', primary: true },
-          { label: '实时 3D 体验：庞贝古城遗址', url: 'https://funes.world/entities/nicndrjlqh4v5zgcx4el6ls4', primary: false }
+          { label: '直达 3D 实景：山西小西天悬塑', url: 'https://funes.world/entities/v9x3ajvo9d2nre56p4bmkcrl', primary: true },
+          { label: '直达 3D 实景：庞贝古城遗址', url: 'https://funes.world/entities/nicndrjlqh4v5zgcx4el6ls4', primary: false },
+          { label: '德国 LWL 博物馆官方案例', url: 'https://volinga.ai/blog/students-create-digital-museum-experience-with-gaussian-splatting', primary: false }
         ]
       },
       {
         gallery: [
           { src: 'images/04_ace_human.jpg', cap: '视角 01 · 明亮展厅内观众与无边框透明数字人屏自然对话' },
-          { src: 'images/04_ace_detail.jpg', cap: '视角 02 · 本地端侧 Audio2Face 驱动的超写实微表情与眼神光' }
+          { src: 'images/04_ace_detail.jpg', cap: '视角 02 · 本地语音直驱（Audio2Face）的超写实微表情与眼神光' }
         ],
         badge: '04 · 本地端侧实时交互数字人',
-        title: 'NVIDIA ACE + Unreal Engine MetaHuman',
-        metric: '本地 RTX 端侧运行 · 零延迟 · 严格史实围栏',
-        how: '在展馆本地 RTX 显卡工作站部署 NVIDIA ACE 微服务（本地轻量化小语言模型 SLM + 语音识别合成 + Audio2Face 实时面部表情与唇形驱动），直连 Unreal MetaHuman 超写实数字人，并通过 RAG 知识库严控历史人物史实口径。',
-        takeaway: '完美适配万像服务的博物馆与研学空间：零云端延迟、不依赖展馆弱网、无高昂持续 API 账单，让“活过来的历史人物或山海经向导”与游客自然对话。',
-        cnSearch: 'B站 / 微信视频号搜索：「NVIDIA ACE MetaHuman 实时数字人 演示」即可观看中文实测',
+        title: '英伟达本地实时数字人（NVIDIA ACE + 虚幻引擎 MetaHuman）',
+        metric: '本地显卡端侧运行 · 零延迟 · 严格史实围栏',
+        how: '在展馆本地显卡工作站（RTX）部署英伟达数字人套件（NVIDIA ACE：本地轻量化小语言模型 + 语音识别合成 + Audio2Face 实时面部微表情与唇形驱动），直连虚幻引擎超写实数字人（MetaHuman），并通过本地知识库围栏（RAG）严控历史人物史实口径。',
+        takeaway: '完美适配万像服务的博物馆与研学空间：零云端延迟、不依赖展馆弱网、无高昂持续流量账单，让“活过来的历史人物或山海经向导”与游客自然对话。',
+        cnSearch: 'B站 / 微信视频号搜索：「英伟达 ACE MetaHuman 实时数字人 演示」即可观看中文实测',
         links: [
-          { label: 'NVIDIA ACE 官方技术主页', url: 'https://www.nvidia.com/en-us/geforce/news/nvidia-ace-autonomous-game-characters/', primary: true }
+          { label: '英伟达数字人官方演示页（NVIDIA ACE）', url: 'https://www.nvidia.com/en-us/geforce/news/nvidia-ace-autonomous-game-characters/', primary: true }
         ]
       },
       {
@@ -1545,14 +1585,14 @@
           { src: 'images/05_pico_detail.jpg', cap: '视角 02 · 3–5 天快速搭建悬浮空间白模用于甲方提案拍板' }
         ],
         badge: '05 · 轻交互空间影院与快速预演',
-        title: '字节 PICO Seedance Space + PICO CLI 0.5.0',
+        title: '字节 180° 立体空间视频与快速预演（PICO Seedance Space + CLI）',
         metric: '180° 双目等效 16K 视频 · 15分钟出交互白模',
-        how: 'Seedance Space 基于 Seedance 2.5 深度定制，直接输出双眼独立渲染、中心等效 16K 的 180° 立体 3D 视频；PICO CLI 0.5.0 打通主流编程代理，自然语言 15–30 分钟即可构建可运行的空间交互原型。',
-        takeaway: '万像已深度使用 PICO 生态打造《临境·山海经》。这套组合既能用于新展项 3–5 天快速白模预演，也能开辟轻交互 VR 影院副线，实现低成本高频换片。',
+        how: '字节定制空间视频模型（Seedance Space）直接输出双眼独立渲染、中心等效 16K 的 180° 立体 3D 视频；皮克快速开发工具（PICO CLI 0.5.0）打通主流编程代理，自然语言 15–30 分钟即可构建可运行的空间交互原型。',
+        takeaway: '万像已深度使用皮克（PICO）生态打造《临境·山海经》。这套组合既能用于新展项 3–5 天快速白模预演，也能开辟坐姿 VR 影院副线（3DoF），实现低成本高频换片。',
         cnSearch: '微信视频号 / B站 / 腾讯新闻搜索：「PICO Seedance Space 180度 3D视频」即可查看国内原生报道',
         links: [
           { label: '腾讯新闻国内专题报道（直开）', url: 'http://news.qq.com/rain/a/20261204A09NAD00', primary: true },
-          { label: 'PICO 官方开发者平台（直开）', url: 'https://www.picoxr.com', primary: false }
+          { label: '皮克官方开发者平台（PICO）', url: 'https://www.picoxr.com', primary: false }
         ]
       },
       {
@@ -1561,14 +1601,14 @@
           { src: 'images/06_stage_detail.jpg', cap: '视角 02 · 现场实时视觉控台与多屏灯光音频同步联动' }
         ],
         badge: '06 · 实时演艺舞美与商业影像工业化',
-        title: 'UE + TouchDesigner + StreamDiffusionTD & 商业影视',
-        metric: '30+ FPS 实时舞美 · 商业片周期 -70%~90%',
-        how: '演艺舞美以 Unreal Engine + TouchDesigner + StreamDiffusionTD 为核心，用现场音频频谱与动作捕捉实时驱动异形 LED 大屏；商业文旅影像依托私域风格参考库 + 94% 图生视频控帧 + 多语种本地化实现工业化交付。',
+        title: '虚幻引擎 + TD 实时舞美与商业影视（UE + TouchDesigner + StreamDiffusionTD）',
+        metric: '每秒 30 帧实时舞美 · 商业片周期 -70%~90%',
+        how: '演艺舞美以虚幻引擎（UE）+ TD（TouchDesigner）+ 实时光影生成插件（StreamDiffusionTD）为核心，用现场音频频谱与动作捕捉实时驱动异形 LED 大屏；商业文旅影像依托私域风格参考库 + 94% 图生视频控帧 + 多语种本地化实现工业化交付。',
         takeaway: '既可赋能万像大型文旅演艺与展馆互动大屏，更能让《山海经》等自有 IP 宣传片、微短剧与节庆物料以极低成本高频产出，持续反哺线下客流。',
         cnSearch: 'B站 / 小红书搜索：「TouchDesigner StreamDiffusion 实时交互舞美」即可观看大量中文实拍案例',
         links: [
-          { label: 'TouchDesigner 官方社区（海外）', url: 'https://derivative.ca', primary: true },
-          { label: 'World Labs 世界模型官网（海外）', url: 'https://www.worldlabs.ai', primary: false }
+          { label: 'TD 官方社区案例库（TouchDesigner）', url: 'https://derivative.ca', primary: true },
+          { label: '李飞飞团队世界模型官网（World Labs）', url: 'https://www.worldlabs.ai', primary: false }
         ]
       }
     ];
